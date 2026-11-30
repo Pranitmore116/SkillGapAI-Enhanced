@@ -1,0 +1,47 @@
+# EduTrace-Bench Model Provider Registry
+# Credentials MUST be injected via environment variables (see .env.example).
+
+default_profile: "default_openai_compatible"
+
+models:
+  default_openai_compatible:
+    provider: "openai_compatible"
+    model_id: "gpt-4o-mini"
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "EDUTRACE_OPENAI_API_KEY"
+    require_api_key: true
+    temperature: 0.2
+    max_tokens: 512
+    timeout_seconds: 45
+    retry:
+      max_retries: 3
+      base_delay_seconds: 1.0
+      max_delay_seconds: 16.0
+
+  open_weight_remote:
+    provider: "open_weight_endpoint"
+    model_id: "Qwen/Qwen2.5-72B-Instruct"
+    base_url: "https://api.together.xyz/v1"
+    api_key_env: "EDUTRACE_OPEN_WEIGHT_API_KEY"
+    require_api_key: true
+    temperature: 0.2
+    max_tokens: 512
+    timeout_seconds: 60
+    retry:
+      max_retries: 3
+      base_delay_seconds: 1.0
+      max_delay_seconds: 16.0
+
+  open_weight_local:
+    provider: "open_weight_endpoint"
+    model_id: "qwen2.5:14b-instruct"
+    base_url: "${EDUTRACE_LOCAL_BASE_URL:-http://localhost:11434/v1}"
+    api_key_env: "EDUTRACE_LOCAL_API_KEY"
+    require_api_key: false
+    temperature: 0.2
+    max_tokens: 512
+    timeout_seconds: 60
+    retry:
+      max_retries: 2
+      base_delay_seconds: 0.5
+      max_delay_seconds: 4.0
