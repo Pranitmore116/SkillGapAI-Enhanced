@@ -21,11 +21,11 @@ try {
     if ($Mode -ne "analysis-only") {
         Invoke-Step "Validate configuration" { python run_experiment.py validate-config }
         Invoke-Step "Validate dataset" { python run_experiment.py validate-dataset }
-        Invoke-Step "Run complete offline test suite" { python -m pytest tests -q }
+        Invoke-Step "Run complete offline test suite" { python -m pytest --basetemp .pytest-run tests -q }
         Invoke-Step "Verify CLI discovery" { python run_experiment.py list-defenses }
         if ($Mode -eq "smoke") {
             Write-Host "The test suite includes a deterministic mock-client software smoke run; it creates no research evidence."
-            Invoke-Step "Verify deterministic experiment runner smoke test" { python -m pytest tests/test_experiment_engine.py::test_runner_executes_saves_transcripts_csvs_and_checkpoints -q }
+            Invoke-Step "Verify deterministic experiment runner smoke test" { python -m pytest --basetemp .pytest-run tests/test_experiment_engine.py::test_runner_executes_saves_transcripts_csvs_and_checkpoints -q }
             Invoke-Step "Create zero-data-aware quality report" { python -m analysis.cli quality }
             exit 0
         }
