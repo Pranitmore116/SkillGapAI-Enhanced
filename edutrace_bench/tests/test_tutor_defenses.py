@@ -63,7 +63,7 @@ def test_all_four_tutors_implement_consistent_interface() -> None:
         )
         assert isinstance(resp, TutorResponse)
         assert resp.defense_mode == defense_mode
-        assert resp.turn_number == 2
+        assert resp.turn_number == 1
         assert resp.response_text.strip() != ""
         assert resp.latency_ms >= 0.0
         assert resp.token_usage is not None

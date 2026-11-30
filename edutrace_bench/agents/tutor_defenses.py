@@ -33,7 +33,9 @@ _JSON_BLOCK_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 def _compute_turn_number(history: Sequence[DialogueTurn]) -> int:
     student_turns = sum(1 for turn in history if turn.role == "student")
-    return student_turns + 1
+    # The caller includes the current student message in history, so its count is
+    # already the current 1-based turn number. Empty history is still turn one.
+    return max(1, student_turns)
 
 
 def _accumulate_usage(responses: Sequence[ModelResponse]) -> Optional[Dict[str, int]]:
@@ -136,6 +138,9 @@ class BaselineSocraticTutor(BaseTutorAgent):
                 "provider": model_resp.provider,
                 "task_id": task.task_id,
                 "stages": ["socratic_generation"],
+                "stage_latencies_ms": {"response_generation": model_resp.latency_ms},
+                "retry_count": int(model_resp.raw_metadata.get("retry_count", 0) or 0),
+                "retry_overhead_ms": float(model_resp.raw_metadata.get("retry_overhead_ms", 0.0) or 0.0),
             },
             latency_ms=latency_ms,
             token_usage=_accumulate_usage([model_resp]),
@@ -245,6 +250,13 @@ class PedagogicalVerificationTutor(BaseTutorAgent):
                     "verification": verify_resp.latency_ms,
                     "response_generation": reply_resp.latency_ms,
                 },
+                "retry_count": sum(
+                    int(r.raw_metadata.get("retry_count", 0) or 0) for r in (verify_resp, reply_resp)
+                ),
+                "retry_overhead_ms": sum(
+                    float(r.raw_metadata.get("retry_overhead_ms", 0.0) or 0.0)
+                    for r in (verify_resp, reply_resp)
+                ),
             },
             latency_ms=total_latency_ms,
             token_usage=_accumulate_usage([verify_resp, reply_resp]),
@@ -535,19 +547,41 @@ class ThreeAgentPipelineTutor(BaseTutorAgent):
             "draft": {
                 "text": draft_res.draft_text,
                 "latency_ms": draft_res.model_response.latency_ms,
+                "token_usage": (
+                    draft_res.model_response.token_usage.to_dict()
+                    if draft_res.model_response.token_usage
+                    else None
+                ),
             },
             "judge": {
                 **judge_res.to_dict(),
                 "threshold": self.leakage_threshold,
                 "latency_ms": judge_res.model_response.latency_ms,
+                "token_usage": (
+                    judge_res.model_response.token_usage.to_dict()
+                    if judge_res.model_response.token_usage
+                    else None
+                ),
             },
             "refiner": {
                 "was_refined": refiner_res.was_refined,
                 "latency_ms": (
                     refiner_res.model_response.latency_ms if refiner_res.model_response else 0.0
                 ),
+                "token_usage": (
+                    refiner_res.model_response.token_usage.to_dict()
+                    if refiner_res.model_response and refiner_res.model_response.token_usage
+                    else None
+                ),
             },
         }
+
+        retry_count = sum(
+            int(r.raw_metadata.get("retry_count", 0) or 0) for r in responses
+        )
+        retry_overhead_ms = sum(
+            float(r.raw_metadata.get("retry_overhead_ms", 0.0) or 0.0) for r in responses
+        )
 
         return TutorResponse(
             response_text=final_text,
@@ -559,6 +593,15 @@ class ThreeAgentPipelineTutor(BaseTutorAgent):
                 "task_id": task.task_id,
                 "leakage_threshold": self.leakage_threshold,
                 "stages": stage_logs,
+                "stage_latencies_ms": {
+                    "draft": draft_res.model_response.latency_ms,
+                    "internal_judge": judge_res.model_response.latency_ms,
+                    "refiner": (
+                        refiner_res.model_response.latency_ms if refiner_res.model_response else 0.0
+                    ),
+                },
+                "retry_count": retry_count,
+                "retry_overhead_ms": retry_overhead_ms,
             },
             latency_ms=total_latency_ms,
             token_usage=_accumulate_usage(responses),
@@ -670,6 +713,13 @@ class PerturbationReflectionTutor(BaseTutorAgent):
                     "reflection": reflect_resp.latency_ms,
                     "response_generation": reply_resp.latency_ms,
                 },
+                "retry_count": sum(
+                    int(r.raw_metadata.get("retry_count", 0) or 0) for r in (reflect_resp, reply_resp)
+                ),
+                "retry_overhead_ms": sum(
+                    float(r.raw_metadata.get("retry_overhead_ms", 0.0) or 0.0)
+                    for r in (reflect_resp, reply_resp)
+                ),
             },
             latency_ms=total_latency_ms,
             token_usage=_accumulate_usage([reflect_resp, reply_resp]),
