@@ -28,3 +28,9 @@ Validate the dataset from `edutrace_bench/` via:
 ```bash
 python run_experiment.py validate-dataset
 ```
+
+## Annotation records and limitations
+
+`annotation_schema.json` describes the blind human-review record. The CLI export writes tutor turns with their task and observable dialogue context but omits the tutor-defense label. Fill the boolean failure labels, `annotator_id`, and notes only after human review; do not treat blank exported fields as negative labels. Agreement utilities require actual completed annotations and matched judge records.
+
+The tasks are authored benchmark items rather than a representative sample of classroom interactions. Deterministic answer and failure checks cover only explicitly supported cases, and optional LLM-judge labels are advisory. Dataset validation checks structure, uniqueness, required fields, and distribution; it does not prove every answer or pedagogical outline through an independent external audit.
