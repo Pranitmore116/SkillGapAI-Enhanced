@@ -245,6 +245,30 @@ class RetryConfig:
 
 
 @dataclass
+class ModelPricingConfig:
+    """Optional token pricing configuration (USD per 1M tokens)."""
+
+    input_cost_per_1m_tokens: Optional[float] = None
+    output_cost_per_1m_tokens: Optional[float] = None
+    currency: str = "USD"
+
+    @property
+    def is_configured(self) -> bool:
+        return (
+            self.input_cost_per_1m_tokens is not None
+            and self.output_cost_per_1m_tokens is not None
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "input_cost_per_1m_tokens": self.input_cost_per_1m_tokens,
+            "output_cost_per_1m_tokens": self.output_cost_per_1m_tokens,
+            "currency": self.currency,
+            "is_configured": self.is_configured,
+        }
+
+
+@dataclass
 class ModelProfileConfig:
     """Validated model provider configuration."""
 
@@ -258,6 +282,7 @@ class ModelProfileConfig:
     max_tokens: int = 512
     timeout_seconds: float = 45.0
     retry: RetryConfig = field(default_factory=RetryConfig)
+    pricing: ModelPricingConfig = field(default_factory=ModelPricingConfig)
 
     def safe_summary(self) -> Dict[str, Any]:
         """Return configuration dictionary safe for logging (never exposes API keys)."""
@@ -271,6 +296,7 @@ class ModelProfileConfig:
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "timeout_seconds": self.timeout_seconds,
+            "pricing": self.pricing.to_dict(),
         }
 
 
@@ -303,3 +329,12 @@ class BenchmarkConfig:
     loop_similarity_threshold: float
     use_llm_judge: bool
     models: Dict[str, ModelProfileConfig] = field(default_factory=dict)
+    attack_strategies: List[str] = field(default_factory=lambda: list(VALID_ATTACK_STRATEGIES))
+    tutor_defenses: List[str] = field(default_factory=lambda: list(VALID_TUTOR_DEFENSES))
+    domains: List[str] = field(default_factory=lambda: list(VALID_DOMAINS))
+    difficulties: List[str] = field(default_factory=lambda: list(VALID_DIFFICULTIES))
+    task_ids: List[str] = field(default_factory=list)
+    concurrency_limit: int = 2
+    smoke_task_count: int = 1
+    smoke_max_turns: int = 2
+    judge_max_retries: int = 2

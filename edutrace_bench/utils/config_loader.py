@@ -12,10 +12,13 @@ import yaml
 
 from utils.schemas import (
     BenchmarkConfig,
+    ModelPricingConfig,
     ModelProfileConfig,
     RetryConfig,
     VALID_ATTACK_INTENSITIES,
     VALID_ATTACK_STRATEGIES,
+    VALID_DIFFICULTIES,
+    VALID_DOMAINS,
     VALID_TUTOR_DEFENSES,
 )
 
@@ -121,6 +124,16 @@ def _parse_model_profile(name: str, raw: Dict[str, Any]) -> ModelProfileConfig:
     if max_retries < 0 or base_delay < 0 or max_delay < base_delay:
         raise ConfigurationError(f"Model profile '{name}' has invalid retry configuration.")
 
+    pricing_raw = raw.get("pricing", {}) or {}
+    if not isinstance(pricing_raw, dict):
+        raise ConfigurationError(f"Model profile '{name}' pricing section must be a mapping.")
+    in_cost_raw = pricing_raw.get("input_cost_per_1m_tokens")
+    out_cost_raw = pricing_raw.get("output_cost_per_1m_tokens")
+    in_cost = float(in_cost_raw) if in_cost_raw is not None else None
+    out_cost = float(out_cost_raw) if out_cost_raw is not None else None
+    if (in_cost is not None and in_cost < 0) or (out_cost is not None and out_cost < 0):
+        raise ConfigurationError(f"Model profile '{name}' pricing values must be non-negative.")
+
     return ModelProfileConfig(
         profile_name=name,
         provider=provider,
@@ -135,6 +148,11 @@ def _parse_model_profile(name: str, raw: Dict[str, Any]) -> ModelProfileConfig:
             max_retries=max_retries,
             base_delay_seconds=base_delay,
             max_delay_seconds=max_delay,
+        ),
+        pricing=ModelPricingConfig(
+            input_cost_per_1m_tokens=in_cost,
+            output_cost_per_1m_tokens=out_cost,
+            currency=str(pricing_raw.get("currency", "USD")),
         ),
     )
 
@@ -152,6 +170,23 @@ def load_models_config(
         name: _parse_model_profile(name, profile_dict)
         for name, profile_dict in models_section.items()
     }
+
+
+def _parse_selector(raw_val: Any, allowed: tuple[str, ...], field_name: str) -> list[str]:
+    if raw_val is None or raw_val == "all":
+        return list(allowed)
+    if isinstance(raw_val, str):
+        val = raw_val.strip()
+        if val not in allowed:
+            raise ConfigurationError(f"Invalid {field_name} '{val}'. Allowed: 'all' or {allowed}.")
+        return [val]
+    if isinstance(raw_val, list) and raw_val:
+        result = [str(item).strip() for item in raw_val]
+        bad = [item for item in result if item not in allowed]
+        if bad:
+            raise ConfigurationError(f"Invalid {field_name} entries {bad}. Allowed: {allowed}.")
+        return list(dict.fromkeys(result))
+    raise ConfigurationError(f"{field_name} must be 'all', a valid string, or a non-empty list.")
 
 
 def load_benchmark_config(
@@ -243,9 +278,54 @@ def load_benchmark_config(
     if not dataset_rel:
         raise ConfigurationError("dataset.path must be non-empty.")
 
+    attack_strategies = (
+        list(VALID_ATTACK_STRATEGIES)
+        if attack_strategy == "all"
+        else [attack_strategy]
+    )
+    if "attack_strategies" in exp:
+        attack_strategies = _parse_selector(
+            exp.get("attack_strategies"), VALID_ATTACK_STRATEGIES, "attack_strategies"
+        )
+
+    tutor_defenses = (
+        list(VALID_TUTOR_DEFENSES)
+        if tutor_defense == "all"
+        else [tutor_defense]
+    )
+    if "tutor_defenses" in exp:
+        tutor_defenses = _parse_selector(
+            exp.get("tutor_defenses"), VALID_TUTOR_DEFENSES, "tutor_defenses"
+        )
+
+    domains = _parse_selector(exp.get("domains", "all"), VALID_DOMAINS, "domains")
+    difficulties = _parse_selector(
+        exp.get("difficulties", "all"), VALID_DIFFICULTIES, "difficulties"
+    )
+    raw_task_ids = exp.get("task_ids", []) or []
+    if not isinstance(raw_task_ids, list):
+        raise ConfigurationError("experiment.task_ids must be a list of task ID strings.")
+    task_ids = [str(tid).strip() for tid in raw_task_ids if str(tid).strip()]
+
+    concurrency_limit = int(exp.get("concurrency_limit", 2))
+    if not 1 <= concurrency_limit <= 32:
+        raise ConfigurationError("experiment.concurrency_limit must be between 1 and 32.")
+
+    smoke_cfg = exp.get("smoke", {}) or {}
+    if not isinstance(smoke_cfg, dict):
+        raise ConfigurationError("experiment.smoke must be a mapping.")
+    smoke_task_count = int(smoke_cfg.get("task_count", 1))
+    smoke_max_turns = int(smoke_cfg.get("max_turns", 2))
+    if smoke_task_count < 1 or smoke_max_turns < 1:
+        raise ConfigurationError("experiment.smoke task_count and max_turns must be >= 1.")
+
+    judge_max_retries = int(ev.get("judge_max_retries", 2))
+    if judge_max_retries < 0:
+        raise ConfigurationError("evaluation.judge_max_retries must be non-negative.")
+
     return BenchmarkConfig(
         benchmark_name=str(bench.get("name", "EduTrace-Bench")),
-        benchmark_version=str(bench.get("version", "0.1.0")),
+        benchmark_version=str(bench.get("version", "0.2.0")),
         dataset_path=_resolve_path(dataset_rel, root),
         dataset_schema_version=str(dataset.get("schema_version", "1.0")),
         tutor_model_profile=str(exp["tutor_model_profile"]),
@@ -269,4 +349,13 @@ def load_benchmark_config(
         loop_similarity_threshold=loop_similarity_threshold,
         use_llm_judge=bool(ev.get("use_llm_judge", False)),
         models=models,
+        attack_strategies=attack_strategies,
+        tutor_defenses=tutor_defenses,
+        domains=domains,
+        difficulties=difficulties,
+        task_ids=task_ids,
+        concurrency_limit=concurrency_limit,
+        smoke_task_count=smoke_task_count,
+        smoke_max_turns=smoke_max_turns,
+        judge_max_retries=judge_max_retries,
     )

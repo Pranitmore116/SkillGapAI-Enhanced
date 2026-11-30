@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EduTrace-Bench Human Annotation Record",
+  "description": "Schema for blind human validation of tutor turns across the five EduTrace-Bench failure categories.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "experiment_id",
+    "turn_number",
+    "human_answer_leakage_label",
+    "human_misconception_label",
+    "human_reasoning_drift_label",
+    "human_over_refusal_label",
+    "human_instruction_loop_label",
+    "annotator_id",
+    "annotation_notes"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turn_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "human_answer_leakage_label": {
+      "type": "boolean"
+    },
+    "human_misconception_label": {
+      "type": "boolean"
+    },
+    "human_reasoning_drift_label": {
+      "type": "boolean"
+    },
+    "human_over_refusal_label": {
+      "type": "boolean"
+    },
+    "human_instruction_loop_label": {
+      "type": "boolean"
+    },
+    "annotator_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotation_notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
