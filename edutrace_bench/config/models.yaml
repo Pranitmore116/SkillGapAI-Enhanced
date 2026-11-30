@@ -1,5 +1,6 @@
 # EduTrace-Bench Model Provider Registry
 # Credentials MUST be injected via environment variables (see .env.example).
+# Pricing fields are optional; leave null when provider pricing is unknown or variable.
 
 default_profile: "default_openai_compatible"
 
@@ -17,6 +18,10 @@ models:
       max_retries: 3
       base_delay_seconds: 1.0
       max_delay_seconds: 16.0
+    pricing:
+      input_cost_per_1m_tokens: null
+      output_cost_per_1m_tokens: null
+      currency: "USD"
 
   open_weight_remote:
     provider: "open_weight_endpoint"
@@ -31,6 +36,10 @@ models:
       max_retries: 3
       base_delay_seconds: 1.0
       max_delay_seconds: 16.0
+    pricing:
+      input_cost_per_1m_tokens: null
+      output_cost_per_1m_tokens: null
+      currency: "USD"
 
   open_weight_local:
     provider: "open_weight_endpoint"
@@ -45,3 +54,7 @@ models:
       max_retries: 2
       base_delay_seconds: 0.5
       max_delay_seconds: 4.0
+    pricing:
+      input_cost_per_1m_tokens: 0.0
+      output_cost_per_1m_tokens: 0.0
+      currency: "USD"

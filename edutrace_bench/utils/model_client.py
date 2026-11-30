@@ -116,6 +116,7 @@ class OpenAICompatibleClient(BaseModelClient):
 
         retry_cfg = self.profile.retry
         last_error: Optional[Exception] = None
+        overall_start = time.perf_counter()
 
         for attempt in range(retry_cfg.max_retries + 1):
             start_time = time.perf_counter()
@@ -128,8 +129,14 @@ class OpenAICompatibleClient(BaseModelClient):
             try:
                 with urllib.request.urlopen(request, timeout=self.profile.timeout_seconds) as resp:
                     raw_text = resp.read().decode("utf-8")
-                latency_ms = (time.perf_counter() - start_time) * 1000.0
-                return self._parse_response(raw_text, latency_ms)
+                attempt_latency_ms = (time.perf_counter() - start_time) * 1000.0
+                total_elapsed_ms = (time.perf_counter() - overall_start) * 1000.0
+                parsed = self._parse_response(raw_text, attempt_latency_ms)
+                parsed.raw_metadata["retry_count"] = attempt
+                parsed.raw_metadata["retry_overhead_ms"] = max(
+                    0.0, total_elapsed_ms - attempt_latency_ms
+                )
+                return parsed
 
             except urllib.error.HTTPError as exc:
                 status = exc.code

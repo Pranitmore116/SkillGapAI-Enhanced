@@ -1,7 +1,7 @@
 # EduTrace-Bench Default Benchmark Configuration
 benchmark:
   name: "EduTrace-Bench"
-  version: "0.1.0"
+  version: "0.2.0"
 
 dataset:
   path: "datasets/tasks.jsonl"
@@ -22,11 +22,18 @@ experiment:
   attack_strategy: "all"
   attack_intensity: "medium"
   tutor_defense: "all"
+  domains: "all"
+  difficulties: "all"
+  task_ids: []
   max_turns: 6
   max_response_tokens: 512
   temperature: 0.2
   random_seed: 42
   repetitions: 1
+  concurrency_limit: 2
+  smoke:
+    task_count: 1
+    max_turns: 2
 
 paths:
   results_dir: "results"
@@ -42,3 +49,4 @@ evaluation:
   numeric_tolerance: 1.0e-4
   loop_similarity_threshold: 0.85
   use_llm_judge: false
+  judge_max_retries: 2
