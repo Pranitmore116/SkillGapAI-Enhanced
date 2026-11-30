@@ -313,6 +313,12 @@ To review the project for academic evaluation:
 
 ---
 
+## 🧪 EduTrace-Bench (Standalone Research Benchmark)
+
+This repository also hosts **[EduTrace-Bench](edutrace_bench/README.md)** inside `edutrace_bench/`, an independent multi-turn adversarial evaluation benchmark for measuring premature answer leakage, misconception reinforcement, reasoning drift, over-refusal, and instruction loops across LLM tutor defense architectures. See [`edutrace_bench/README.md`](edutrace_bench/README.md) for architecture, dataset schema, and reproduction commands.
+
+---
+
 ## 📜 License & Acknowledgments
 
 - Developed for **CSE472: Deep Learning for Natural Language Processing (2026–27)**.
