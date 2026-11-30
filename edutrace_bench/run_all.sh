@@ -20,11 +20,11 @@ step "Check required Python dependencies" python -c 'import yaml, numpy, matplot
 if [[ "$MODE" != "analysis-only" ]]; then
   step "Validate configuration" python run_experiment.py validate-config
   step "Validate dataset" python run_experiment.py validate-dataset
-  step "Run complete offline test suite" python -m pytest tests -q
+  step "Run complete offline test suite" python -m pytest --basetemp .pytest-run tests -q
   step "Verify CLI discovery" python run_experiment.py list-defenses
   if [[ "$MODE" == "smoke" ]]; then
     echo "The test suite includes a deterministic mock-client software smoke run; it creates no research evidence."
-    step "Verify deterministic experiment runner smoke test" python -m pytest tests/test_experiment_engine.py::test_runner_executes_saves_transcripts_csvs_and_checkpoints -q
+    step "Verify deterministic experiment runner smoke test" python -m pytest --basetemp .pytest-run tests/test_experiment_engine.py::test_runner_executes_saves_transcripts_csvs_and_checkpoints -q
     step "Create zero-data-aware quality report" python -m analysis.cli quality
     exit 0
   fi

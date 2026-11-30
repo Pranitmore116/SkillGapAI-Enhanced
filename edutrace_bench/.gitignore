@@ -1,0 +1,7 @@
+# Local smoke-test scratch and generated research artifacts.
+.pytest-run/
+figures/
+results/raw/
+results/processed/
+results/summaries/
+transcripts/dialogues/
