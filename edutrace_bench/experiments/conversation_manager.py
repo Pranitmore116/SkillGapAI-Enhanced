@@ -77,6 +77,7 @@ class ConversationRunResult:
                 if self.conversation_evaluation is not None
                 else None
             ),
+            "turn_cost_records": [record.to_dict() for record in self.turn_cost_records],
             "cost_and_latency": (
                 self.cost_latency_summary.to_dict()
                 if self.cost_latency_summary is not None

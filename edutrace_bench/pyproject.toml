@@ -12,14 +12,12 @@ license = {text = "MIT"}
 dependencies = [
     "PyYAML>=6.0",
     "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4.0",
-]
-plotting = [
-    "matplotlib>=3.7.0",
 ]
 
 [tool.pytest.ini_options]
