@@ -32,7 +32,7 @@ The tutor, optional model-based student, and judge use configured provider profi
 
 The configured full matrix covers 75 tasks × 4 tutors × 4 attack strategies × the configured repetitions (1,200 conversations for one repetition), subject to task/domain/difficulty filters. Each tutor response uses the same task, attack, turn budget, model profile, and run settings within its comparison block. The default maximum is six turns, seed is 42, and concurrency limit is two. The optional LLM judge is disabled by default.
 
-**Observed execution status:** no real model calls or real experiment records were found in `results/` or `transcripts/` during this phase. The configured default tutor profile is OpenAI-compatible `gpt-4o-mini`, but it has not been evaluated here. Python 3.13.9 was used for software verification in a Windows environment; this is not an experimental hardware record. CPU, GPU, memory, provider-side model version, and live-run OS details are unavailable because no model experiment was run.
+**Observed execution status:** no real model calls or real experiment records were found in `results/` or `transcripts/` during this phase. The configured default tutor profile is OpenAI-compatible `gpt-4o-mini`, but it has not been evaluated here. Python 3.10.11 (`.venv`) was used for software verification in a Windows environment; this is not an experimental hardware record. CPU, GPU, memory, provider-side model version, and live-run OS details are unavailable because no model experiment was run.
 
 Software smoke checks use deterministic test clients inside the test suite only. They verify orchestration and storage behavior and are never included in statistical analysis.
 
