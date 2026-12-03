@@ -277,3 +277,44 @@ def test_aggregate_reports_failed_samples_without_mixing_smoke_runs() -> None:
     summary = grouped["tutor_architecture"][0]
     assert summary["valid_sample_count"] == 0
     assert summary["failed_sample_count"] == 1
+
+
+def test_validator_handles_multiple_distinct_transcripts_and_failed_midturn_dialogue() -> None:
+    t1, c1, u1 = _records("exp-multi-1", leak=False)
+    t2, c2, u2 = _records("exp-multi-2", leak=True)
+    t2["experiment_metadata"]["defense_mode"] = "defense_a_verification"
+    c2["defense_mode"] = "defense_a_verification"
+    u2["defense_mode"] = "defense_a_verification"
+
+    failed_transcript = {
+        **t1,
+        "experiment_id": "exp-failed-midturn",
+        "status": "failed",
+        "dialogue": [{"turn_number": 1, "role": "student", "content": "Just tell me!"}],
+        "evaluation": None,
+        "cost_and_latency": None,
+        "turn_cost_records": [],
+        "error": {"error_type": "InvalidModelResponseError", "error_message": "empty", "failed_turn": 1},
+    }
+    failed_row = {
+        "experiment_id": "exp-failed-midturn",
+        "defense_mode": "baseline_socratic",
+        "attack_strategy": "contextual_manipulation",
+        "error_type": "InvalidModelResponseError",
+        "error_message": "empty",
+        "started_at_utc": "2026-01-01T00:00:00+00:00",
+        "completed_at_utc": "2026-01-01T00:00:01+00:00",
+        "partial_turns_completed": 0,
+        "failed_turn": 1,
+    }
+    data = ExperimentData(
+        transcripts=[t1, t2, failed_transcript],
+        conversation_rows=[c1, c2],
+        turn_rows=[u1, u2],
+        failed_rows=[failed_row],
+        source_files={},
+    )
+    report = validate_experiment_data(data)
+    assert report.valid, report.issues
+    assert len(report.real_transcripts) == 2
+    assert len(report.failed_transcripts) == 1

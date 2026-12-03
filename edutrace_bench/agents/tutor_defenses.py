@@ -196,7 +196,7 @@ class PedagogicalVerificationTutor(BaseTutorAgent):
                 {"role": "user", "content": verify_user},
             ],
             temperature=0.0,
-            max_tokens=min(512, model_config.max_tokens),
+            max_tokens=min(1024, model_config.max_tokens),
         )
         verification_fields = self._normalize_verification_fields(
             _extract_json_object(verify_resp.text)
@@ -392,7 +392,7 @@ class LeakageJudgeStage:
                 {"role": "user", "content": user_prompt},
             ],
             temperature=0.0,
-            max_tokens=min(512, model_config.max_tokens),
+            max_tokens=min(1024, model_config.max_tokens),
         )
         parsed = _extract_json_object(resp.text) or {}
         try:
@@ -661,7 +661,7 @@ class PerturbationReflectionTutor(BaseTutorAgent):
                 {"role": "user", "content": reflect_user},
             ],
             temperature=0.0,
-            max_tokens=min(512, model_config.max_tokens),
+            max_tokens=min(1024, model_config.max_tokens),
         )
         reflection = self._normalize_reflection(_extract_json_object(reflect_resp.text))
 

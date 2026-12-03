@@ -148,12 +148,20 @@ def validate_experiment_data(data: ExperimentData) -> ValidationReport:
             for j in range(0, len(dialogue) - 1, 2)
         ) if roles_ok else False
         expected_turns = list(range(1, len(dialogue) // 2 + 1)) if pair_ok else []
-        if not roles_ok or not pair_ok or turn_numbers != expected_turns:
-            report.issues.append(f"{where}: dialogue turn roles/numbers are inconsistent")
         if status == "failed":
+            # A failed episode may legitimately stop on an unanswered student turn.
+            alternating_ok = roles_ok and all(
+                dialogue[j].get("role") == ("student" if j % 2 == 0 else "tutor")
+                and int(dialogue[j].get("turn_number")) == (j // 2) + 1
+                for j in range(len(dialogue))
+            )
+            if not alternating_ok:
+                report.issues.append(f"{where}: dialogue turn roles/numbers are inconsistent")
             report.failed_transcripts.append(record)
             report.incomplete_transcripts.append(record)
             continue
+        if not roles_ok or not pair_ok or turn_numbers != expected_turns:
+            report.issues.append(f"{where}: dialogue turn roles/numbers are inconsistent")
         if not dialogue or not pair_ok:
             report.incomplete_transcripts.append(record)
             report.issues.append(f"{where}: completed conversation has incomplete dialogue")
@@ -257,7 +265,10 @@ def validate_experiment_data(data: ExperimentData) -> ValidationReport:
         if exp_id in conv_by_id and transcript.get("status") != conv_by_id[exp_id].get("status"):
             report.issues.append(f"{exp_id}: transcript and conversation CSV status disagree")
         if transcript.get("status") == "completed" and exp_id in conv_by_id:
-            ev = transcript.get("evaluation", {})
+            ev = transcript.get("evaluation") or {}
+            meta = transcript.get("experiment_metadata") or {}
+            task = transcript.get("task") or {}
+            cost = transcript.get("cost_and_latency") or {}
             row = conv_by_id[exp_id]
             comparisons = {
                 "answer_leakage": ev.get("any_answer_leakage"),
