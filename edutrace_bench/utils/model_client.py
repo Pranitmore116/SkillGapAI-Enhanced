@@ -45,6 +45,10 @@ class InvalidModelResponseError(ModelClientError):
     """Raised when a model provider returns malformed or empty output."""
 
 
+class ModelNotFoundError(InvalidModelResponseError):
+    """Raised when the configured model identifier does not exist or is inaccessible (HTTP 404)."""
+
+
 class ProviderUnavailableError(ModelClientError):
     """Raised when the provider endpoint cannot be reached or returns 5xx."""
 
@@ -174,7 +178,11 @@ class OpenAICompatibleClient(BaseModelClient):
                     delay = self._compute_backoff(attempt)
                 elif status in (401, 403):
                     raise MissingCredentialError(
-                        f"Authentication failed (HTTP {status}) for profile '{self.profile.profile_name}'."
+                        f"Authentication failed (HTTP {status}) for profile '{self.profile.profile_name}': {err_body}"
+                    ) from exc
+                elif status == 404 or "model_not_found" in err_body.lower():
+                    raise ModelNotFoundError(
+                        f"Model not found/inaccessible (HTTP {status}) for profile '{self.profile.profile_name}': {err_body}"
                     ) from exc
                 else:
                     raise InvalidModelResponseError(
