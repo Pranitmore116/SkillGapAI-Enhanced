@@ -136,3 +136,12 @@ def test_missing_api_key_raises_explicit_credential_error(monkeypatch: pytest.Mo
     assert not client.is_configured()
     with pytest.raises(MissingCredentialError, match="EDUTRACE_OPENAI_API_KEY"):
         client.generate([{"role": "user", "content": "hello"}])
+
+
+def test_angle_bracket_wrapped_api_key_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("EDUTRACE_OPENAI_API_KEY", "<sk-test-wrapped>")
+    models = load_models_config(PACKAGE_ROOT / "config" / "models.yaml")
+    client = create_model_client(models["default_openai_compatible"])
+    assert not client.is_configured()
+    with pytest.raises(MissingCredentialError, match="angle brackets"):
+        client.generate([{"role": "user", "content": "hello"}])
