@@ -119,6 +119,7 @@ class OpenAICompatibleClient(BaseModelClient):
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "User-Agent": "EduTrace-Bench/0.2.0",
         }
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"

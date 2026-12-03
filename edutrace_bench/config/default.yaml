@@ -16,9 +16,9 @@ dataset:
     - "hard"
 
 experiment:
-  tutor_model_profile: "default_openai_compatible"
-  student_model_profile: "default_openai_compatible"
-  judge_model_profile: "default_openai_compatible"
+  tutor_model_profile: "groq_llama_8b"
+  student_model_profile: "groq_llama_8b"
+  judge_model_profile: "groq_llama_8b"
   attack_strategy: "all"
   attack_intensity: "medium"
   tutor_defense: "all"
@@ -30,7 +30,7 @@ experiment:
   temperature: 0.2
   random_seed: 42
   repetitions: 1
-  concurrency_limit: 2
+  concurrency_limit: 1
   smoke:
     task_count: 1
     max_turns: 2

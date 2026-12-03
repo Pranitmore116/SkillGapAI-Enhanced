@@ -25,6 +25,8 @@ def test_load_default_configs_succeeds() -> None:
     assert "default_openai_compatible" in cfg.models
     assert "open_weight_remote" in cfg.models
     assert "open_weight_local" in cfg.models
+    assert "groq_llama_8b" in cfg.models
+    assert "groq_llama_70b" in cfg.models
 
 
 def test_models_config_never_stores_literal_secrets() -> None:
