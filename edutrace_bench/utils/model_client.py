@@ -33,6 +33,10 @@ class RateLimitError(ModelClientError):
     """Raised when the provider throttles requests (HTTP 429)."""
 
 
+class InsufficientQuotaError(RateLimitError):
+    """Raised when provider billing credits or quota are exhausted (non-retryable)."""
+
+
 class ModelTimeoutError(ModelClientError):
     """Raised when a model provider request times out."""
 
@@ -152,6 +156,11 @@ class OpenAICompatibleClient(BaseModelClient):
                     pass
 
                 if status == 429:
+                    lowered_err = err_body.lower()
+                    if "insufficient_quota" in lowered_err or "credit_balance_exhausted" in lowered_err:
+                        raise InsufficientQuotaError(
+                            f"Billing/quota exhausted (HTTP 429) for '{self.profile.profile_name}': {err_body}"
+                        ) from exc
                     last_error = RateLimitError(
                         f"Rate limit (HTTP 429) from {self.profile.profile_name}: {err_body}"
                     )
