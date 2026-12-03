@@ -74,6 +74,11 @@ class OpenAICompatibleClient(BaseModelClient):
     def _resolve_api_key(self) -> str:
         raw_key = os.environ.get(self.profile.api_key_env, "").strip()
         lowered = raw_key.lower()
+        if raw_key.startswith("<") and raw_key.endswith(">"):
+            raise MissingCredentialError(
+                f"API key in '{self.profile.api_key_env}' appears wrapped in '<...>' angle brackets; "
+                "remove the surrounding '<' and '>' characters."
+            )
         is_placeholder = any(lowered.startswith(prefix) for prefix in _PLACEHOLDER_PREFIXES)
         if self.profile.require_api_key and (not raw_key or is_placeholder):
             raise MissingCredentialError(

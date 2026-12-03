@@ -201,6 +201,10 @@ class ExperimentRunner:
                             completed_count += 1
                         else:
                             failed_count += 1
+                            if res.error_type == "MissingCredentialError":
+                                raise MissingCredentialError(
+                                    res.error_message or "Provider authentication failed."
+                                )
                 except KeyboardInterrupt:
                     interrupted = True
                     logger.warning("Run interrupted by user; completed results preserved.")
@@ -217,6 +221,12 @@ class ExperimentRunner:
                                 completed_count += 1
                             else:
                                 failed_count += 1
+                                if res.error_type == "MissingCredentialError":
+                                    for pending_fut in futures:
+                                        pending_fut.cancel()
+                                    raise MissingCredentialError(
+                                        res.error_message or "Provider authentication failed."
+                                    )
                     except KeyboardInterrupt:
                         interrupted = True
                         logger.warning("Run interrupted; cancelling pending futures.")
