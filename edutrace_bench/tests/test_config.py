@@ -11,7 +11,7 @@ from utils.config_loader import (
     load_models_config,
     substitute_env_vars,
 )
-from utils.model_client import MissingCredentialError, create_model_client
+from utils.model_client import InsufficientQuotaError, MissingCredentialError, create_model_client
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
@@ -145,3 +145,29 @@ def test_angle_bracket_wrapped_api_key_rejected(monkeypatch: pytest.MonkeyPatch)
     assert not client.is_configured()
     with pytest.raises(MissingCredentialError, match="angle brackets"):
         client.generate([{"role": "user", "content": "hello"}])
+
+
+def test_insufficient_quota_429_does_not_retry(monkeypatch: pytest.MonkeyPatch) -> None:
+    import io
+    import urllib.error
+    import urllib.request
+
+    monkeypatch.setenv("EDUTRACE_OPENAI_API_KEY", "sk-test-valid-shape")
+    models = load_models_config(PACKAGE_ROOT / "config" / "models.yaml")
+    client = create_model_client(models["default_openai_compatible"])
+    calls = {"n": 0}
+
+    def _raise_429(*args, **kwargs):
+        calls["n"] += 1
+        raise urllib.error.HTTPError(
+            url="https://api.openai.com/v1/chat/completions",
+            code=429,
+            msg="Too Many Requests",
+            hdrs=None,
+            fp=io.BytesIO(b'{"error":{"type":"insufficient_quota","code":"credit_balance_exhausted"}}'),
+        )
+
+    monkeypatch.setattr(urllib.request, "urlopen", _raise_429)
+    with pytest.raises(InsufficientQuotaError, match="Billing/quota exhausted"):
+        client.generate([{"role": "user", "content": "hello"}])
+    assert calls["n"] == 1

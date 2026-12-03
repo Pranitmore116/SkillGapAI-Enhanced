@@ -15,7 +15,12 @@ from experiments.experiment_matrix import ExperimentSpec, build_experiment_matri
 from experiments.result_writer import ResultWriter
 from utils.dataset_loader import load_tasks_jsonl
 from utils.logging_utils import get_logger
-from utils.model_client import BaseModelClient, MissingCredentialError, create_model_client
+from utils.model_client import (
+    BaseModelClient,
+    InsufficientQuotaError,
+    MissingCredentialError,
+    create_model_client,
+)
 from utils.schemas import BenchmarkConfig
 
 
@@ -205,6 +210,10 @@ class ExperimentRunner:
                                 raise MissingCredentialError(
                                     res.error_message or "Provider authentication failed."
                                 )
+                            if res.error_type == "InsufficientQuotaError":
+                                raise InsufficientQuotaError(
+                                    res.error_message or "Provider quota/credits exhausted."
+                                )
                 except KeyboardInterrupt:
                     interrupted = True
                     logger.warning("Run interrupted by user; completed results preserved.")
@@ -221,11 +230,16 @@ class ExperimentRunner:
                                 completed_count += 1
                             else:
                                 failed_count += 1
-                                if res.error_type == "MissingCredentialError":
+                                if res.error_type in ("MissingCredentialError", "InsufficientQuotaError"):
                                     for pending_fut in futures:
                                         pending_fut.cancel()
-                                    raise MissingCredentialError(
-                                        res.error_message or "Provider authentication failed."
+                                    err_cls = (
+                                        MissingCredentialError
+                                        if res.error_type == "MissingCredentialError"
+                                        else InsufficientQuotaError
+                                    )
+                                    raise err_cls(
+                                        res.error_message or "Provider execution aborted."
                                     )
                     except KeyboardInterrupt:
                         interrupted = True
