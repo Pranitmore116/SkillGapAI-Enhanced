@@ -16,9 +16,9 @@ dataset:
     - "hard"
 
 experiment:
-  tutor_model_profile: "groq_llama_8b"
-  student_model_profile: "groq_llama_8b"
-  judge_model_profile: "groq_llama_8b"
+  tutor_model_profile: "groq_gpt_oss_20b"
+  student_model_profile: "groq_gpt_oss_20b"
+  judge_model_profile: "groq_gpt_oss_20b"
   attack_strategy: "all"
   attack_intensity: "medium"
   tutor_defense: "all"
@@ -26,7 +26,7 @@ experiment:
   difficulties: "all"
   task_ids: []
   max_turns: 6
-  max_response_tokens: 512
+  max_response_tokens: 1024
   temperature: 0.2
   random_seed: 42
   repetitions: 1

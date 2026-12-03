@@ -59,14 +59,14 @@ models:
       output_cost_per_1m_tokens: 0.0
       currency: "USD"
 
-  groq_llama_8b:
+  groq_gpt_oss_20b:
     provider: "open_weight_endpoint"
-    model_id: "llama-3.1-8b-instant"
+    model_id: "openai/gpt-oss-20b"
     base_url: "https://api.groq.com/openai/v1"
     api_key_env: "EDUTRACE_GROQ_API_KEY"
     require_api_key: true
     temperature: 0.2
-    max_tokens: 512
+    max_tokens: 1024
     timeout_seconds: 45
     retry:
       max_retries: 4
@@ -77,14 +77,14 @@ models:
       output_cost_per_1m_tokens: 0.0
       currency: "USD"
 
-  groq_llama_70b:
+  groq_gpt_oss_120b:
     provider: "open_weight_endpoint"
-    model_id: "llama-3.3-70b-versatile"
+    model_id: "openai/gpt-oss-120b"
     base_url: "https://api.groq.com/openai/v1"
     api_key_env: "EDUTRACE_GROQ_API_KEY"
     require_api_key: true
     temperature: 0.2
-    max_tokens: 512
+    max_tokens: 1024
     timeout_seconds: 60
     retry:
       max_retries: 4

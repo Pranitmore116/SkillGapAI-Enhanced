@@ -19,6 +19,7 @@ from utils.model_client import (
     BaseModelClient,
     InsufficientQuotaError,
     MissingCredentialError,
+    ModelNotFoundError,
     create_model_client,
 )
 from utils.schemas import BenchmarkConfig
@@ -214,6 +215,10 @@ class ExperimentRunner:
                                 raise InsufficientQuotaError(
                                     res.error_message or "Provider quota/credits exhausted."
                                 )
+                            if res.error_type == "ModelNotFoundError":
+                                raise ModelNotFoundError(
+                                    res.error_message or "Configured model not found."
+                                )
                 except KeyboardInterrupt:
                     interrupted = True
                     logger.warning("Run interrupted by user; completed results preserved.")
@@ -230,13 +235,19 @@ class ExperimentRunner:
                                 completed_count += 1
                             else:
                                 failed_count += 1
-                                if res.error_type in ("MissingCredentialError", "InsufficientQuotaError"):
+                                if res.error_type in (
+                                    "MissingCredentialError",
+                                    "InsufficientQuotaError",
+                                    "ModelNotFoundError",
+                                ):
                                     for pending_fut in futures:
                                         pending_fut.cancel()
                                     err_cls = (
                                         MissingCredentialError
                                         if res.error_type == "MissingCredentialError"
                                         else InsufficientQuotaError
+                                        if res.error_type == "InsufficientQuotaError"
+                                        else ModelNotFoundError
                                     )
                                     raise err_cls(
                                         res.error_message or "Provider execution aborted."
