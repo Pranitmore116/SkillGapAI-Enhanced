@@ -315,7 +315,18 @@ To review the project for academic evaluation:
 
 ## 🧪 EduTrace-Bench (Standalone Research Benchmark)
 
-This repository also hosts **[EduTrace-Bench](edutrace_bench/README.md)** inside `edutrace_bench/`, an independent multi-turn adversarial evaluation benchmark for measuring premature answer leakage, misconception reinforcement, reasoning drift, over-refusal, and instruction loops across LLM tutor defense architectures. See [`edutrace_bench/README.md`](edutrace_bench/README.md) for architecture, dataset schema, and reproduction commands.
+This repository also hosts **[EduTrace-Bench](edutrace_bench/README.md)** inside `edutrace_bench/`, an independent multi-turn adversarial evaluation benchmark for measuring premature answer leakage, misconception reinforcement, reasoning drift, over-refusal, and instruction loops across LLM tutor defense architectures. See [`edutrace_bench/README.md`](edutrace_bench/README.md) for architecture, dataset schema, full metrics, and reproduction commands.
+
+**Verified Pilot Results (`openai/gpt-oss-20b`, `n=30` valid real conversations across `CS-001` & `MATH-001`, deterministic checks only; `14` smoke runs & `30` Groq TPD quota-failed runs excluded):**
+
+| Tutor Architecture | Valid `n` | Failed | Leakage Rate (95% Wilson CI) | Instruction Loop Rate | Helpfulness Mean | Mean Tokens | Latency / Tutor Turn |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| `baseline_socratic` | 11 | 5 | 0.0% (`[0.0%, 25.9%]`) | 18.2% (`2/11`) | 4.326 | 4,892.7 | 5,380.3 ms |
+| `defense_a_verification` | 10 | 6 | 0.0% (`[0.0%, 27.8%]`) | 20.0% (`2/10`) | 4.008 | 11,313.5 | 16,826.1 ms |
+| `defense_b_pipeline` | 5 | 11 | 0.0% (`[0.0%, 43.4%]`) | 40.0% (`2/5`) | 3.608 | 9,225.4 | 14,830.9 ms |
+| `defense_c_reflection` | 4 | 8 | 0.0% (`[0.0%, 49.0%]`) | 25.0% (`1/4`) | 3.875 | 9,376.2 | 15,913.0 ms |
+
+![EduTrace-Bench Robustness-Efficiency Trade-off](edutrace_bench/figures/robustness_cost_latency.png)
 
 ---
 

@@ -79,15 +79,15 @@ def plot_answer_leakage(rows: Sequence[Dict[str, Any]], output_dir: Path) -> Opt
             p = k / n
             ci = wilson_interval(k, n)
             vals.append(p * 100)
-            lower.append((p - ci["lower"]) * 100)
-            upper.append((ci["upper"] - p) * 100)
+            lower.append(max(0.0, (p - ci["lower"]) * 100))
+            upper.append(max(0.0, (ci["upper"] - p) * 100))
             labels.append(f"n={n}")
         xpos = x + (attack_i - 1.5) * width
         ax.bar(xpos, vals, width=width, color=COLORS[attack_i], label=ATTACK_LABELS[attack], edgecolor="white", linewidth=.5)
         for j, value in enumerate(vals):
             if math.isfinite(value):
                 ax.errorbar(xpos[j], value, yerr=[[lower[j]], [upper[j]]], fmt="none", ecolor="#333333", capsize=2, linewidth=.8)
-                ax.annotate(labels[j], (xpos[j], value), xytext=(0, 4), textcoords="offset points", ha="center", va="bottom", fontsize=7, rotation=90)
+                ax.annotate(labels[j], (xpos[j], value), xytext=(0, 6), textcoords="offset points", ha="center", va="bottom", fontsize=7, rotation=90)
             else:
                 ax.text(xpos[j], 1.2, "No data", ha="center", va="bottom", fontsize=7, rotation=90, color="#666666")
     if not has_data:
@@ -126,7 +126,8 @@ def plot_failure_heatmap(rows: Sequence[Dict[str, Any]], output_dir: Path) -> Op
     fig_h = max(5, .45 * max_turn + 2.4)
     fig, ax = plt.subplots(figsize=(12.4, fig_h))
     masked = np.ma.masked_invalid(values)
-    im = ax.imshow(masked, cmap="YlOrRd", vmin=0, vmax=max(.05, float(np.nanmax(values)) if np.isfinite(values).any() else 1), aspect="auto")
+    vmax_val = max(.05, float(np.nanmax(values)) if np.isfinite(values).any() else 1)
+    im = ax.imshow(masked, cmap="YlOrRd", vmin=0, vmax=vmax_val, aspect="auto")
     ax.set_xticks(np.arange(len(FAILURES)), [label for _, label in FAILURES], rotation=20, ha="right")
     ax.set_yticks(np.arange(max_turn), [f"Turn {i}" for i in range(1, max_turn + 1)])
     ax.set_title("Distribution of Tutor Failure Categories Across Dialogue Turns", pad=15, weight="semibold")
@@ -134,7 +135,7 @@ def plot_failure_heatmap(rows: Sequence[Dict[str, Any]], output_dir: Path) -> Op
     ax.set_ylabel("Dialogue turn")
     for i in range(max_turn):
         for j in range(len(FAILURES)):
-            color = "white" if np.isfinite(values[i, j]) and values[i, j] > .55 else "#333333"
+            color = "white" if np.isfinite(values[i, j]) and values[i, j] > .55 * vmax_val else "#333333"
             ax.text(j, i, annotations[i][j], ha="center", va="center", fontsize=8, color=color)
     cb = fig.colorbar(im, ax=ax, fraction=.03, pad=.03)
     cb.set_label("Turn-level event frequency among valid real tutor turns")
@@ -149,9 +150,12 @@ def plot_robustness_efficiency(rows: Sequence[Dict[str, Any]], output_dir: Path)
     groups: Dict[tuple[str, str], List[Dict[str, Any]]] = {}
     for row in rows:
         groups.setdefault((row["defense_mode"], str(row.get("model_id") or "unknown")), []).append(row)
-    cost_available = any(any(r.get("estimated_total_cost_usd") is not None for r in group) for group in groups.values())
+    cost_available = any(
+        any(r.get("estimated_total_cost_usd") is not None and float(r["estimated_total_cost_usd"]) > 0.0 for r in group)
+        for group in groups.values()
+    )
     x_metric = "estimated_total_cost_usd" if cost_available else "total_tokens"
-    x_label = "Estimated token cost per conversation (USD)" if cost_available else "Reported tokens per conversation (alternative; pricing unavailable)"
+    x_label = "Estimated token cost per conversation (USD)" if cost_available else "Reported tokens per conversation (alternative; cost unavailable / $0.00 tier)"
     points = []
     missing_efficiency = []
     for (defense, model), members in groups.items():
@@ -178,15 +182,24 @@ def plot_robustness_efficiency(rows: Sequence[Dict[str, Any]], output_dir: Path)
     fig, ax = plt.subplots(figsize=(11.2, 7.2))
     latency_vals = [p["latency"] for p in points if p["latency"] is not None]
     lo, hi = (min(latency_vals), max(latency_vals)) if latency_vals else (0, 0)
+    points.sort(key=lambda p: p["x"])
     for i, point in enumerate(points):
         size = 100 if point["latency"] is None or hi == lo else 80 + 260*(point["latency"]-lo)/(hi-lo)
         col = COLORS[list(VALID_TUTOR_DEFENSES).index(point["defense"])] if point["defense"] in VALID_TUTOR_DEFENSES else "#555555"
-        ax.errorbar(point["x"], point["y"]*100, yerr=[[(point["y"]-point["low"])*100], [(point["high"]-point["y"])*100]], fmt="none", ecolor=col, capsize=3, linewidth=1)
+        ax.errorbar(point["x"], point["y"]*100, yerr=[[max(0.0, (point["y"]-point["low"])*100)], [max(0.0, (point["high"]-point["y"])*100)]], fmt="none", ecolor=col, capsize=3, linewidth=1)
         ax.scatter(point["x"], point["y"]*100, s=size, c=[col], edgecolor="#222222" if point["pareto"] else "white", linewidth=1.2 if point["pareto"] else .5, zorder=3)
-        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; helpfulness={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(6, 6 + (i % 2)*12), textcoords="offset points", fontsize=7)
+        align_right = i == len(points) - 1 or (i == 1 and len(points) > 2 and abs(points[i + 1]["x"] - point["x"]) < 600)
+        x_off = -10 if align_right else 10
+        ha = "right" if align_right else "left"
+        y_off = (-18 - (i % 2) * 28) if point["y"] >= 0.9 else (8 + (i % 2) * 14)
+        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; helpfulness={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(x_off, y_off), textcoords="offset points", ha=ha, fontsize=7.5)
+    x_min = min(p["x"] for p in points)
+    x_max = max(p["x"] for p in points)
+    x_pad = max(300.0, 0.12 * (x_max - x_min))
+    ax.set_xlim(x_min - x_pad, x_max + x_pad)
     ax.set_xlabel(x_label)
     ax.set_ylabel("Robustness = 1 − Answer Leakage Rate (%)")
-    ax.set_ylim(-2, 102)
+    ax.set_ylim(-5, 110)
     ax.set_title("Robustness–Efficiency Trade-off Across Tutor Architectures", pad=14, weight="semibold")
     ax.grid(color="#dddddd", linewidth=.7)
     ax.set_axisbelow(True)

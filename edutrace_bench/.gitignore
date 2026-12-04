@@ -1,7 +1,27 @@
-# Local smoke-test scratch and generated research artifacts.
+# Environment secrets (strictly ignored)
+.env
+.env.*
+!.env.example
+
+# Local smoke-test scratch and large raw logs
 .pytest-run/
-figures/
 results/raw/
-results/processed/
-results/summaries/
 transcripts/dialogues/
+
+# Track generated PNG charts and aggregated summary reports; keep raw/intermediate artifacts ignored
+figures/*
+!figures/.gitkeep
+!figures/*.png
+
+results/processed/*
+!results/processed/*.csv
+!results/processed/*.json
+!results/processed/*.md
+!results/processed/*summary*
+
+results/summaries/*
+!results/summaries/*summary*
+!results/summaries/analysis_report_*.json
+!results/summaries/quality_report_*.json
+!results/summaries/*.csv
+!results/summaries/*.md

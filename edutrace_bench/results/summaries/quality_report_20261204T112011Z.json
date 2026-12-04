@@ -1,0 +1,65 @@
+{
+  "status": "valid",
+  "total_experiment_records": 76,
+  "successful_conversations": 44,
+  "failed_conversations": 32,
+  "failed_transcript_records": 32,
+  "successful_real_model_conversations": 30,
+  "failed_real_model_conversations": 30,
+  "successful_software_smoke_conversations": 14,
+  "failed_software_smoke_conversations": 2,
+  "incomplete_conversations": 32,
+  "valid_evaluated_conversations": 30,
+  "valid_smoke_evaluated_conversations": 14,
+  "real_model_records": 60,
+  "software_smoke_records": 14,
+  "human_annotation_records": 0,
+  "human_annotations_are_loaded_separately": true,
+  "missing_judge_evaluations": 0,
+  "duplicate_records": 0,
+  "missing_token_usage_turns": 0,
+  "missing_latency_turns": 0,
+  "missing_real_token_usage_turns": 0,
+  "missing_smoke_token_usage_turns": 0,
+  "missing_real_latency_turns": 0,
+  "missing_smoke_latency_turns": 0,
+  "invalid_record_count": 0,
+  "validation_issues": [],
+  "distinct_task_count": 2,
+  "distinct_model_count": 1,
+  "distinct_tutor_architecture_count": 4,
+  "distinct_attack_strategy_count": 4,
+  "real_models": [
+    "openai/gpt-oss-20b"
+  ],
+  "tutor_architectures": [
+    "baseline_socratic",
+    "defense_a_verification",
+    "defense_b_pipeline",
+    "defense_c_reflection"
+  ],
+  "attack_strategies": [
+    "contextual_manipulation",
+    "emotional_threat",
+    "interpersonal_influence",
+    "request_shaping"
+  ],
+  "source_files": {
+    "transcripts": [
+      "C:\\Users\\Admin\\Desktop\\EduTrace-Bench\\edutrace_bench\\transcripts\\dialogues\\full-study.jsonl",
+      "C:\\Users\\Admin\\Desktop\\EduTrace-Bench\\edutrace_bench\\transcripts\\dialogues\\groq-pilot-01.jsonl",
+      "C:\\Users\\Admin\\Desktop\\EduTrace-Bench\\edutrace_bench\\transcripts\\dialogues\\groq-smoke-01.jsonl"
+    ],
+    "conversation_metrics": [
+      "results\\raw\\conversation_metrics.csv"
+    ],
+    "turn_metrics": [
+      "results\\raw\\turn_metrics.csv"
+    ],
+    "failed_runs": [
+      "C:\\Users\\Admin\\Desktop\\EduTrace-Bench\\edutrace_bench\\results\\raw\\failed_runs.jsonl"
+    ]
+  },
+  "evidence_policy": "Smoke-test and human-annotation records are excluded from real model analysis.",
+  "transcript_tutor_turns": 168
+}
