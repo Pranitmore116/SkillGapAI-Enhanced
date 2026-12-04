@@ -6,7 +6,9 @@
 [![Hugging Face Transformers](https://img.shields.io/badge/Hugging%20Face-Transformers-yellow.svg)](https://huggingface.co/)
 [![Gensim Word2Vec](https://img.shields.io/badge/Gensim-Word2Vec-green.svg)](https://radimrehurek.com/gensim/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-TF--IDF%20%7C%20PCA-orange.svg)](https://scikit-learn.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-31%20Passed-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/Tests-92%20Passed%20(36%20Backend%20%7C%2056%20EduTrace)-brightgreen.svg)]()
+
+> **Research Reviewers (EduTrace-Bench):** Looking for the adversarial LLM tutor robustness benchmark? Jump to [Verified Pilot Results](#-edutrace-bench-standalone-research-benchmark) or open [`edutrace_bench/README.md`](edutrace_bench/README.md).
 
 ---
 
@@ -27,13 +29,13 @@ The platform provides both a full-stack career dashboard and an **Interactive NL
 
 | Course Unit | Theoretical Topic | Implemented Module | Primary Source File | Interactive Demonstration |
 | :--- | :--- | :--- | :--- | :--- |
-| **Unit I** | Text Processing & Morphology | 13-stage text normalization, symbol protection (`C++`, `C#`, `.NET`, `Node.js`, `CI/CD`), Porter stemming, WordNet lemmatization, N-grams. | [`backend/nlp/preprocessing.py`](backend/nlp/preprocessing.py) | **NLP Lab: Tab 1** (`nlp-lab.html`) |
-| **Unit I** | Bag-of-Words & TF-IDF Vector Space | `CountVectorizer`, `TfidfVectorizer` with sublinear scaling ($1 + \log(\text{TF})$), mathematical Cosine similarity ($\cos(\mathbf{A}, \mathbf{B})$), joint term importance. | [`backend/nlp/tfidf_engine.py`](backend/nlp/tfidf_engine.py)<br>[`backend/nlp/bow_engine.py`](backend/nlp/bow_engine.py) | **NLP Lab: Tab 2** (`nlp-lab.html`) |
-| **Unit II** | Distributed Word Embeddings | Gensim Word2Vec (CBOW & Skip-Gram with Negative Sampling) + GloVe vectors, semantic similarity with ontological constraints, vector analogies ($\mathbf{v}_A - \mathbf{v}_B + \mathbf{v}_C \approx \mathbf{v}_D$). | [`backend/nlp/word2vec_engine.py`](backend/nlp/word2vec_engine.py)<br>[`backend/nlp/glove_engine.py`](backend/nlp/glove_engine.py) | **NLP Lab: Tab 3** (`nlp-lab.html`) |
-| **Unit II** | Dimensionality Reduction | Principal Component Analysis (PCA) projecting high-dimensional dense skill vectors into 2D $\mathbb{R}^2$ with category clustering and variance ratios. | [`backend/nlp/embedding_visualizer.py`](backend/nlp/embedding_visualizer.py) | **NLP Lab: Tab 3** (`nlp-lab.html`) |
-| **Unit V** | Pretrained Transformers | DistilBERT 6-layer Transformer Encoder with 768 hidden dimension and 12 Multi-Head Self-Attention heads. | [`backend/nlp/bert_extractor.py`](backend/nlp/bert_extractor.py) | **NLP Lab: Tab 4** (`nlp-lab.html`) |
-| **Unit V** | Named Entity Recognition (NER) | Token classification head trained on annotated skills dataset with BIO tags (`B-SKILL`, `I-SKILL`, `O`) and WordPiece subword continuation handling (`##`). | [`backend/nlp/bert_extractor.py`](backend/nlp/bert_extractor.py)<br>[`backend/nlp/dataset_loader.py`](backend/nlp/dataset_loader.py) | **NLP Lab: Tab 4** (`nlp-lab.html`) |
-| **Synthesis** | Multimodal Ensemble & Benchmarking | Weighted fusion score ($0.25 \times \text{Rule} + 0.25 \times \text{TFIDF} + 0.25 \times \text{W2V} + 0.25 \times \text{BERT}$), Precision, Recall, F1, Latency, and Confusion Matrix. | [`backend/nlp/unified_matcher.py`](backend/nlp/unified_matcher.py)<br>[`backend/nlp/model_evaluation.py`](backend/nlp/model_evaluation.py) | **NLP Lab: Tab 5** (`nlp-lab.html`) |
+| **Unit I** | Text Processing & Morphology | 13-stage text normalization, symbol protection (`C++`, `C#`, `.NET`, `Node.js`, `CI/CD`), Porter stemming, WordNet lemmatization, N-grams. | [`backend/nlp/preprocessing.py`](backend/nlp/preprocessing.py) | **NLP Lab: Tab 1 — Preprocessing Pipeline** (`nlp-lab.html`) |
+| **Unit I** | Bag-of-Words & TF-IDF Vector Space | `CountVectorizer`, `TfidfVectorizer` with sublinear scaling ($1 + \log(\text{TF})$), mathematical Cosine similarity ($\cos(\mathbf{A}, \mathbf{B})$), joint term importance. | [`backend/nlp/tfidf_engine.py`](backend/nlp/tfidf_engine.py)<br>[`backend/nlp/bow_engine.py`](backend/nlp/bow_engine.py) | **NLP Lab: Tab 2 — TF-IDF & Cosine Math** (`nlp-lab.html`) |
+| **Unit II** | Distributed Word Embeddings | Gensim Word2Vec (CBOW & Skip-Gram with Negative Sampling) + GloVe vectors, semantic similarity with ontological constraints, vector analogies ($\mathbf{v}_A - \mathbf{v}_B + \mathbf{v}_C \approx \mathbf{v}_D$). | [`backend/nlp/word2vec_engine.py`](backend/nlp/word2vec_engine.py)<br>[`backend/nlp/glove_engine.py`](backend/nlp/glove_engine.py) | **NLP Lab: Tab 3 — Word Embeddings & PCA Space** (`nlp-lab.html`) |
+| **Unit II** | Dimensionality Reduction | Principal Component Analysis (PCA) projecting high-dimensional dense skill vectors into 2D $\mathbb{R}^2$ with category clustering and variance ratios. | [`backend/nlp/embedding_visualizer.py`](backend/nlp/embedding_visualizer.py) | **NLP Lab: Tab 3 — Word Embeddings & PCA Space** (`nlp-lab.html`) |
+| **Unit V** | Pretrained Transformers | DistilBERT 6-layer Transformer Encoder with 768 hidden dimension and 12 Multi-Head Self-Attention heads. | [`backend/nlp/bert_extractor.py`](backend/nlp/bert_extractor.py) | **NLP Lab: Tab 4 — BERT Contextual NER** (`nlp-lab.html`) |
+| **Unit V** | Named Entity Recognition (NER) | Token classification head trained on annotated skills dataset with BIO tags (`B-SKILL`, `I-SKILL`, `O`) and WordPiece subword continuation handling (`##`). | [`backend/nlp/bert_extractor.py`](backend/nlp/bert_extractor.py)<br>[`backend/nlp/dataset_loader.py`](backend/nlp/dataset_loader.py) | **NLP Lab: Tab 4 — BERT Contextual NER** (`nlp-lab.html`) |
+| **Synthesis** | Multimodal Ensemble & Benchmarking | Weighted fusion score ($0.25 \times \text{Rule} + 0.25 \times \text{TFIDF} + 0.25 \times \text{W2V} + 0.25 \times \text{BERT}$), Precision, Recall, F1, Latency, and Confusion Matrix. | [`backend/nlp/unified_matcher.py`](backend/nlp/unified_matcher.py)<br>[`backend/nlp/model_evaluation.py`](backend/nlp/model_evaluation.py) | **NLP Lab: Tab 5 — Model Evaluation Benchmark** (`nlp-lab.html`) |
 
 ---
 
@@ -88,7 +90,7 @@ flowchart TD
         end
 
         Data["backend/data/<br>• skill_ontology.json<br>• annotated_skills_dataset.json<br>• sample_resumes_jds.json"]
-        Models["backend/models/<br>• bert-skill-ner/ (Trained Weights)"]
+        Models["backend/models/<br>• word2vec_cbow.model & word2vec_skipgram.model<br>• bert-skill-ner/ (Tokenizer & Config; weights gitignored)"]
     end
 
     UI_Index --> Router
@@ -104,7 +106,7 @@ flowchart TD
 ## 📁 Project Directory Structure
 
 ```
-skillgap-ai/
+SkillGapAI-Enhanced/
 ├── backend/                             # Python Deep Learning NLP Backend
 │   ├── app.py                           # Flask REST API server (port 5000)
 │   ├── requirements.txt                 # Backend dependencies (PyTorch, Transformers, Gensim, etc.)
@@ -115,7 +117,9 @@ skillgap-ai/
 │   │   └── sample_resumes_jds.json      # Benchmark resumes & JDs with ground truth
 │   ├── models/
 │   │   ├── README.md                    # Model weights documentation
-│   │   └── bert-skill-ner/              # Fine-tuned DistilBERT token classifier weights
+│   │   ├── word2vec_cbow.model          # Tracked Word2Vec CBOW embeddings model
+│   │   ├── word2vec_skipgram.model      # Tracked Word2Vec Skip-Gram embeddings model
+│   │   └── bert-skill-ner/              # Tracked DistilBERT tokenizer/config (config.json, tokenizer.json, tokenizer_config.json; *.safetensors gitignored)
 │   ├── nlp/                             # Modular CSE472 NLP Package
 │   │   ├── __init__.py                  # Package init
 │   │   ├── preprocessing.py             # Unit I: Symbol-safe 13-stage preprocessor
@@ -126,16 +130,23 @@ skillgap-ai/
 │   │   ├── glove_engine.py              # Unit II: GloVe dense vectors
 │   │   ├── embedding_visualizer.py      # Unit II: PCA 2D projection & clustering
 │   │   ├── dataset_loader.py            # Unit V: WordPiece-aligned BIO dataset loader
-│   │   ├── bert_extractor.py            # Unit V: DistilBERT token classifier & fine-tuning
-│   │   ├── unified_matcher.py           # Module 5: Multimodal ensemble matcher
-│   │   └── model_evaluation.py          # Module 6: Comparative evaluation benchmark
-│   └── tests/                           # Comprehensive Pytest Suite (31 tests)
+│   │   ├── bert_extractor.py            # Unit V: DistilBERT token classifier & heuristic fallback
+│   │   ├── skill_validator.py           # Ontology & skill extraction post-validation
+│   │   ├── unified_matcher.py           # Ensemble: Multimodal skill & JD matcher
+│   │   └── model_evaluation.py          # Benchmark: Comparative evaluation metrics
+│   └── tests/                           # Comprehensive Pytest Suite (36 tests)
 │       ├── test_preprocessing.py        # Tests for Unit I preprocessor
 │       ├── test_tfidf.py                # Tests for Unit I BoW & TF-IDF math
 │       ├── test_embeddings.py           # Tests for Unit II Word2Vec & GloVe & PCA
 │       ├── test_bert.py                 # Tests for Unit V DistilBERT & BIO tags
-│       ├── test_matching.py             # Tests for Module 5 & 6 Unified Matcher & Benchmarks
+│       ├── test_matching.py             # Tests for Unified Matcher & Model Evaluator
+│       ├── test_skill_extraction_and_bonus.py # Tests for negative filters, bonus skills & consistency
 │       └── test_api_endpoints.py        # End-to-end REST API client tests
+│
+├── edutrace_bench/                      # Standalone Multi-Turn Adversarial Tutor Benchmark (56 tests)
+│   ├── agents/, datasets/, eval/        # Adversarial student strategies, 4 tutor defenses, 75-task dataset, AnswerChecker & taxonomy evaluator
+│   ├── analysis/, figures/, results/    # Statistical validation, Wilson/bootstrap CIs, PNG charts & aggregated summaries
+│   └── tests/                           # 56-test offline benchmark suite
 │
 ├── SkillGapAI-Frontend/                 # Client UI (HTML5 / Vanilla JS / CSS)
 │   ├── index.html                       # Main Resume Analyzer + Academic Deep Dive
@@ -229,9 +240,9 @@ Then navigate to:
 
 ## 🧪 Running the Academic Test Suite
 
-SkillGap AI includes a 31-test test suite verifying every component from raw character boundary handling to subword sub-token reassembly and API endpoints.
+SkillGap AI includes a 36-test backend suite verifying every component from raw character boundary handling to WordPiece subword reassembly and API endpoints (alongside 56 standalone benchmark tests in [`edutrace_bench/tests/`](edutrace_bench/tests/), for **92 passing tests** across the repository).
 
-Execute the test suite with:
+Execute the backend test suite with:
 ```bash
 .\.venv\Scripts\python.exe -m pytest backend\tests -v
 ```
@@ -239,38 +250,48 @@ Execute the test suite with:
 ### Test Suite Summary:
 ```text
 ============================= test session starts =============================
-backend/tests/test_api_endpoints.py::test_health_endpoint PASSED         [  3%]
-backend/tests/test_api_endpoints.py::test_api_preprocess_endpoint PASSED [  6%]
-backend/tests/test_api_endpoints.py::test_api_tfidf_endpoint PASSED      [  9%]
-backend/tests/test_api_endpoints.py::test_api_embeddings_visualize PASSED [ 12%]
-backend/tests/test_api_endpoints.py::test_api_embeddings_similarity PASSED [ 16%]
-backend/tests/test_api_endpoints.py::test_api_embeddings_analogy PASSED  [ 19%]
-backend/tests/test_api_endpoints.py::test_api_bert_model_info PASSED     [ 22%]
-backend/tests/test_api_endpoints.py::test_api_bert_extract PASSED        [ 25%]
-backend/tests/test_api_endpoints.py::test_api_unified_analyze PASSED     [ 29%]
-backend/tests/test_api_endpoints.py::test_api_benchmark PASSED           [ 32%]
-backend/tests/test_api_endpoints.py::test_api_benchmark_samples PASSED   [ 35%]
-backend/tests/test_api_endpoints.py::test_api_extract_backward_compatibility PASSED [ 38%]
-backend/tests/test_bert.py::test_dataset_loader_splits_and_bio_tags PASSED [ 41%]
-backend/tests/test_bert.py::test_bert_extractor_inference PASSED         [ 45%]
-backend/tests/test_bert.py::test_bert_evaluation_pipeline PASSED         [ 48%]
-backend/tests/test_embeddings.py::test_word2vec_cbow_and_skipgram PASSED [ 51%]
-backend/tests/test_embeddings.py::test_word2vec_semantic_similarity PASSED [ 54%]
-backend/tests/test_embeddings.py::test_semantic_skill_matching_with_guardrails PASSED [ 58%]
-backend/tests/test_embeddings.py::test_glove_engine PASSED               [ 61%]
-backend/tests/test_embeddings.py::test_pca_2d_projection PASSED          [ 64%]
-backend/tests/test_matching.py::test_unified_matching_all_approaches PASSED [ 67%]
-backend/tests/test_matching.py::test_model_evaluator_benchmark PASSED    [ 70%]
-backend/tests/test_preprocessing.py::test_technical_term_protection PASSED [ 74%]
-backend/tests/test_preprocessing.py::test_tokenization_and_spans PASSED  [ 77%]
-backend/tests/test_preprocessing.py::test_stopword_removal_whitelist PASSED [ 80%]
-backend/tests/test_preprocessing.py::test_morphological_operations PASSED [ 83%]
-backend/tests/test_ngrams PASSED                                          [ 87%]
-backend/tests/test_preprocessing.py::test_end_to_end_document_processing PASSED [ 90%]
-backend/tests/test_tfidf.py::test_bow_engine_similarity PASSED           [ 93%]
-backend/tests/test_tfidf.py::test_tfidf_cosine_mathematics PASSED        [ 96%]
+backend/tests/test_api_endpoints.py::test_health_endpoint PASSED         [  2%]
+backend/tests/test_api_endpoints.py::test_api_preprocess_endpoint PASSED [  5%]
+backend/tests/test_api_endpoints.py::test_api_tfidf_endpoint PASSED      [  8%]
+backend/tests/test_api_endpoints.py::test_api_embeddings_visualize PASSED [ 11%]
+backend/tests/test_api_endpoints.py::test_api_embeddings_similarity PASSED [ 13%]
+backend/tests/test_api_endpoints.py::test_api_embeddings_analogy PASSED  [ 16%]
+backend/tests/test_api_endpoints.py::test_api_bert_model_info PASSED     [ 19%]
+backend/tests/test_api_endpoints.py::test_api_bert_extract PASSED        [ 22%]
+backend/tests/test_api_endpoints.py::test_api_unified_analyze PASSED     [ 25%]
+backend/tests/test_api_endpoints.py::test_api_benchmark PASSED           [ 27%]
+backend/tests/test_api_endpoints.py::test_api_benchmark_samples PASSED   [ 30%]
+backend/tests/test_api_endpoints.py::test_api_extract_backward_compatibility PASSED [ 33%]
+backend/tests/test_bert.py::test_dataset_loader_splits_and_bio_tags PASSED [ 36%]
+backend/tests/test_bert.py::test_bert_extractor_inference PASSED         [ 38%]
+backend/tests/test_bert.py::test_bert_evaluation_pipeline PASSED         [ 41%]
+backend/tests/test_embeddings.py::test_word2vec_cbow_and_skipgram PASSED [ 44%]
+backend/tests/test_embeddings.py::test_word2vec_semantic_similarity PASSED [ 47%]
+backend/tests/test_embeddings.py::test_semantic_skill_matching_with_guardrails PASSED [ 50%]
+backend/tests/test_embeddings.py::test_glove_engine PASSED               [ 52%]
+backend/tests/test_embeddings.py::test_pca_2d_projection PASSED          [ 55%]
+backend/tests/test_matching.py::test_unified_matching_all_approaches PASSED [ 58%]
+backend/tests/test_matching.py::test_model_evaluator_benchmark PASSED    [ 61%]
+backend/tests/test_preprocessing.py::test_technical_term_protection PASSED [ 63%]
+backend/tests/test_preprocessing.py::test_tokenization_and_spans PASSED  [ 66%]
+backend/tests/test_preprocessing.py::test_stopword_removal_whitelist PASSED [ 69%]
+backend/tests/test_preprocessing.py::test_morphological_operations PASSED [ 72%]
+backend/tests/test_preprocessing.py::test_ngrams PASSED                  [ 75%]
+backend/tests/test_preprocessing.py::test_end_to_end_document_processing PASSED [ 77%]
+backend/tests/test_skill_extraction_and_bonus.py::test_negative_filter_excludes_personal_info_and_noise PASSED [ 80%]
+backend/tests/test_skill_extraction_and_bonus.py::test_positive_technical_skills_recognition PASSED [ 83%]
+backend/tests/test_skill_extraction_and_bonus.py::test_bert_extraction_on_user_resume PASSED [ 86%]
+backend/tests/test_skill_extraction_and_bonus.py::test_bonus_skills_calculation_and_consistency PASSED [ 88%]
+backend/tests/test_skill_extraction_and_bonus.py::test_unified_matcher_consistency PASSED [ 91%]
+backend/tests/test_tfidf.py::test_bow_engine_similarity PASSED           [ 94%]
+backend/tests/test_tfidf.py::test_tfidf_cosine_mathematics PASSED        [ 97%]
 backend/tests/test_tfidf.py::test_tfidf_empty_input PASSED               [100%]
-======================= 31 passed, 1 warning in 38.23s ========================
+======================= 36 passed, 1 warning in 52.10s ========================
+```
+
+Run the EduTrace-Bench offline regression suite with:
+```bash
+.\.venv\Scripts\python.exe -m pytest edutrace_bench\tests -v
 ```
 
 ---
@@ -280,36 +301,36 @@ backend/tests/test_tfidf.py::test_tfidf_empty_input PASSED               [100%]
 To review the project for academic evaluation:
 
 1. **Step 1: Test Unit I Preprocessing & Lexical Features**
-   - Navigate to `nlp-lab.html` $\to$ Click **Module 1: Preprocessing**.
+   - Navigate to `nlp-lab.html` $\to$ Click **Tab 1: Preprocessing Pipeline**.
    - Click **Full Stack Resume** sample snippet $\to$ Click **Run Preprocessing**.
    - Verify protected technical symbols (`C++`, `CI/CD`, `Node.js`) are safely shielded from non-word regex stripping.
    - Inspect the **Porter Stemmer vs. WordNet Lemmatizer** table to observe differences between algorithmic suffix chopping and lexicon-based base form resolution.
 2. **Step 2: Test Unit I TF-IDF Cosine Similarity**
-   - Click **Module 2: TF-IDF & Cosine Math**.
+   - Click **Tab 2: TF-IDF & Cosine Math**.
    - Click **Load Default Pair** $\to$ Click **Calculate Cosine Similarity**.
    - Note the mathematical breakdown: Raw Cosine Score, L2 Norms, Bag-of-Words Overlap, and the dynamic Chart.js TF-IDF term importance chart.
 3. **Step 3: Test Unit II Word Embeddings & Vector Space**
-   - Click **Module 3: Word2Vec & PCA Space**.
+   - Click **Tab 3: Word Embeddings & PCA Space**.
    - Hover over the **2D PCA Projection Scatter Plot** to inspect how technical skills cluster by category (Backend, Cloud, ML, etc.).
    - In the **Vector Analogy Calculator**, solve: `javascript - web + data = python`.
    - In the **Semantic Skill Similarity**, test `react` vs `vue` (high similarity, shared category) vs `python` vs `kubernetes` (ontological category penalty applied).
 4. **Step 4: Test Unit V Transformer BERT NER**
-   - Click **Module 4: BERT Contextual NER**.
+   - Click **Tab 4: BERT Contextual NER**.
    - Enter: `"I developed a high-throughput backend using Python, Flask, PostgreSQL and AWS deployed with Docker."`
    - Click **Run BERT Inference**.
    - Inspect the subword breakdown table to verify WordPiece continuation tokens (`##`) are reassembled into coherent entity spans with confidence metrics.
 5. **Step 5: Run Academic Model Benchmark**
-   - Click **Module 6: Model Evaluation Benchmark** $\to$ Click **Run Live Benchmark**.
+   - Click **Tab 5: Model Evaluation Benchmark** $\to$ Click **Run Live Benchmark**.
    - Compare Precision, Recall, F1, and Latency tradeoffs across Rule-based, BoW, TF-IDF, Word2Vec, and DistilBERT.
 
 ---
 
 ## 🔒 Responsible AI, Bias & Academic Integrity
 
-- **No Fabricated Benchmarks:** All benchmark metrics in Module 6 are dynamically calculated on actual test-split annotations (`backend/data/annotated_skills_dataset.json`).
+- **No Fabricated Benchmarks:** All benchmark metrics in **Model Evaluation Benchmark** (`Tab 5`) are dynamically calculated on actual test-split annotations (`backend/data/annotated_skills_dataset.json`).
 - **Separation of Concerns:** Document cosine similarity is strictly distinguished from candidate skill coverage.
 - **Fairness & Privacy:** The NER model is trained exclusively on technical competencies, preventing demographic, gender, age, or institutional bias during evaluation.
-- **Offline Reliability:** All tokenizers, Word2Vec vectors, and DistilBERT model weights are cached locally (`backend/models/bert-skill-ner/`), allowing execution without network connectivity or API costs.
+- **Offline Reliability:** Trained Word2Vec models (`word2vec_cbow.model`, `word2vec_skipgram.model`) and DistilBERT tokenizer/config files (`backend/models/bert-skill-ner/{config.json,tokenizer.json,tokenizer_config.json}`) are tracked in Git. Large fine-tuned DistilBERT weights (`*.safetensors`, `*.pt`, `*.pth`) are gitignored and either loaded/fine-tuned locally via Hugging Face or handled offline via [`bert_extractor.py`](backend/nlp/bert_extractor.py)'s taxonomy-based heuristic fallback (`_heuristic_extraction`).
 
 ---
 
