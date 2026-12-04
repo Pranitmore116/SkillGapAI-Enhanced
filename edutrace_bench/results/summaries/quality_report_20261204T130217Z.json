@@ -61,5 +61,7 @@
     ]
   },
   "evidence_policy": "Smoke-test and human-annotation records are excluded from real model analysis.",
-  "transcript_tutor_turns": 168
+  "real_transcript_tutor_turns": 140,
+  "total_transcript_tutor_turns": 168,
+  "transcript_tutor_turns": 140
 }

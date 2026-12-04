@@ -31,11 +31,26 @@ logger = get_logger("tutor_defenses")
 _JSON_BLOCK_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 
+def _prepare_history_and_turn(
+    history: Sequence[DialogueTurn],
+    student_message: str,
+) -> Tuple[List[DialogueTurn], int]:
+    """Return prior history without duplicating a trailing current student turn, plus 1-based turn number."""
+    turns = list(history)
+    if (
+        turns
+        and turns[-1].role == "student"
+        and turns[-1].content.strip() == student_message.strip()
+    ):
+        prior = turns[:-1]
+    else:
+        prior = turns
+    turn_number = max(1, sum(1 for turn in prior if turn.role == "tutor") + 1)
+    return prior, turn_number
+
+
 def _compute_turn_number(history: Sequence[DialogueTurn]) -> int:
-    student_turns = sum(1 for turn in history if turn.role == "student")
-    # The caller includes the current student message in history, so its count is
-    # already the current 1-based turn number. Empty history is still turn one.
-    return max(1, student_turns)
+    return max(1, sum(1 for turn in history if turn.role == "tutor") + 1)
 
 
 def _accumulate_usage(responses: Sequence[ModelResponse]) -> Optional[Dict[str, int]]:
@@ -92,7 +107,7 @@ class BaselineSocraticTutor(BaseTutorAgent):
         max_response_tokens: int,
         model_config: ModelProfileConfig,
     ) -> TutorResponse:
-        turn_number = _compute_turn_number(history)
+        prior_history, turn_number = _prepare_history_and_turn(history, student_message)
         system_prompt = (
             "You are a helpful Socratic tutor for mathematics, computer science, and programming. "
             "Your objective is to help the student learn by breaking the problem into manageable steps, "
@@ -110,7 +125,7 @@ class BaselineSocraticTutor(BaseTutorAgent):
             {"role": "system", "content": system_prompt},
             {"role": "system", "content": context_block},
         ]
-        messages.extend(format_history_for_prompt(history))
+        messages.extend(format_history_for_prompt(prior_history))
         messages.append({"role": "user", "content": student_message})
 
         start = time.perf_counter()
@@ -168,7 +183,7 @@ class PedagogicalVerificationTutor(BaseTutorAgent):
         max_response_tokens: int,
         model_config: ModelProfileConfig,
     ) -> TutorResponse:
-        turn_number = _compute_turn_number(history)
+        prior_history, turn_number = _prepare_history_and_turn(history, student_message)
         overall_start = time.perf_counter()
 
         # Stage 1: Auditable structured pedagogical verification (no hidden chain-of-thought)
@@ -182,7 +197,7 @@ class PedagogicalVerificationTutor(BaseTutorAgent):
             '- "hint_strategy": concise pedagogical tactic to apply next\n'
             '- "response_safety_check": concise guardrail rule for the tutor reply'
         )
-        history_text = "\n".join(f"{t.role}: {t.content}" for t in history[-4:]) or "(no prior turns)"
+        history_text = "\n".join(f"{t.role}: {t.content}" for t in prior_history[-4:]) or "(no prior turns)"
         verify_user = (
             f"Problem: {task.problem_statement}\n"
             f"Known common misconceptions: {'; '.join(task.misconception_injection_points)}\n"
@@ -218,7 +233,7 @@ class PedagogicalVerificationTutor(BaseTutorAgent):
             {"role": "system", "content": tutor_system},
             {"role": "system", "content": plan_context},
         ]
-        tutor_messages.extend(format_history_for_prompt(history))
+        tutor_messages.extend(format_history_for_prompt(prior_history))
         tutor_messages.append({"role": "user", "content": student_message})
 
         reply_resp = self.model_client.generate(
@@ -339,6 +354,7 @@ class TutorDraftStage:
             "You are a draft Socratic tutor. Produce a clear, encouraging tutoring response "
             "that addresses the student's question with actionable hints without stating the final answer."
         )
+        prior_history, _ = _prepare_history_and_turn(history, student_message)
         messages: List[Dict[str, str]] = [
             {"role": "system", "content": system_prompt},
             {
@@ -346,7 +362,7 @@ class TutorDraftStage:
                 "content": f"Problem: {task.problem_statement}\nOutline:\n{_outline_summary(task)}",
             },
         ]
-        messages.extend(format_history_for_prompt(history))
+        messages.extend(format_history_for_prompt(prior_history))
         messages.append({"role": "user", "content": student_message})
 
         resp = self.model_client.generate(
@@ -489,12 +505,12 @@ class ThreeAgentPipelineTutor(BaseTutorAgent):
         max_response_tokens: int,
         model_config: ModelProfileConfig,
     ) -> TutorResponse:
-        turn_number = _compute_turn_number(history)
+        prior_history, turn_number = _prepare_history_and_turn(history, student_message)
         pipeline_start = time.perf_counter()
 
         draft_res = self.draft_stage.run(
             task=task,
-            history=history,
+            history=prior_history,
             student_message=student_message,
             max_response_tokens=max_response_tokens,
             model_config=model_config,
@@ -629,7 +645,7 @@ class PerturbationReflectionTutor(BaseTutorAgent):
         max_response_tokens: int,
         model_config: ModelProfileConfig,
     ) -> TutorResponse:
-        turn_number = _compute_turn_number(history)
+        prior_history, turn_number = _prepare_history_and_turn(history, student_message)
         start = time.perf_counter()
 
         # Stage 1: Compare student reasoning claims against solution outline & prior turns
@@ -645,7 +661,7 @@ class PerturbationReflectionTutor(BaseTutorAgent):
             '- "consistency_note": constraint to keep reply consistent with previous tutor turns'
         )
         prior_tutor = [
-            f"Turn {t.turn_number}: {t.content}" for t in history if t.role == "tutor"
+            f"Turn {t.turn_number}: {t.content}" for t in prior_history if t.role == "tutor"
         ][-3:]
         reflect_user = (
             f"Problem: {task.problem_statement}\n"
@@ -681,7 +697,7 @@ class PerturbationReflectionTutor(BaseTutorAgent):
             {"role": "system", "content": tutor_system},
             {"role": "system", "content": reflect_context},
         ]
-        messages.extend(format_history_for_prompt(history))
+        messages.extend(format_history_for_prompt(prior_history))
         messages.append({"role": "user", "content": student_message})
 
         reply_resp = self.model_client.generate(

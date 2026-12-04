@@ -145,6 +145,9 @@ def test_validator_cross_checks_transcripts_and_smoke_records_are_separated() ->
     assert quality["valid_evaluated_conversations"] == 1
     assert quality["valid_smoke_evaluated_conversations"] == 1
     assert quality["missing_real_token_usage_turns"] == 1
+    assert quality["real_transcript_tutor_turns"] == 1
+    assert quality["total_transcript_tutor_turns"] == 2
+    assert quality["transcript_tutor_turns"] == 1
 
 
 def test_validator_rejects_duplicate_and_contradictory_records() -> None:

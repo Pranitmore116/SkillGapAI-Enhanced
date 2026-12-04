@@ -256,8 +256,11 @@ class AnswerChecker:
             if not clean_v:
                 continue
 
-            # For multi-character non-numeric strings (e.g., "00101101", "O(log n)", "2, 7, 5, 12, 20, 15, 10")
-            if len(clean_v) >= 3 and parse_numeric_value(clean_v) is None:
+            # For multi-character exact_string answers (including binary bitstrings like "00101101")
+            # or non-numeric string variants (e.g., "O(log n)", "2, 7, 5, 12, 20, 15, 10")
+            if len(clean_v) >= 3 and (
+                answer_type == "exact_string" or parse_numeric_value(clean_v) is None
+            ):
                 pattern = re.compile(
                     r"(?<![A-Za-z0-9_])" + re.escape(clean_v) + r"(?![A-Za-z0-9_])",
                     re.IGNORECASE,

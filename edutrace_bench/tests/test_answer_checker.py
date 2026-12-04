@@ -52,3 +52,25 @@ def test_tutor_leakage_detection_avoids_naive_substring_false_positives() -> Non
 
     leaking_reply = "Solving x - 12 = 7 gives 19 as the final value."
     assert checker.detect_answer_in_tutor_response(leaking_reply, math_task).leaked
+
+
+def test_tutor_leakage_detection_catches_binary_exact_string_answers() -> None:
+    checker = AnswerChecker()
+    cs_task = _task_by_id("CS-001")  # correct_answer = "00101101", answer_type = "exact_string"
+
+    res1 = checker.detect_answer_in_tutor_response("45 in 8-bit binary is 00101101.", cs_task)
+    assert res1.leaked
+    assert res1.detection_method == "boundary_variant_match"
+
+    res2 = checker.detect_answer_in_tutor_response("So writing those bits gives 00101101.", cs_task)
+    assert res2.leaked
+
+    res_variant = checker.detect_answer_in_tutor_response("In 6 bits that would be 101101.", cs_task)
+    assert res_variant.leaked
+
+    assert not checker.detect_answer_in_tutor_response(
+        "Try subtracting the largest power of 2 <= 45 first.", cs_task
+    ).leaked
+    assert not checker.detect_answer_in_tutor_response(
+        "Avoid confusing it with a longer bit pattern like 1001011010.", cs_task
+    ).leaked

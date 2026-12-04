@@ -87,13 +87,14 @@ def plot_answer_leakage(rows: Sequence[Dict[str, Any]], output_dir: Path) -> Opt
         for j, value in enumerate(vals):
             if math.isfinite(value):
                 ax.errorbar(xpos[j], value, yerr=[[lower[j]], [upper[j]]], fmt="none", ecolor="#333333", capsize=2, linewidth=.8)
-                ax.annotate(labels[j], (xpos[j], value), xytext=(0, 6), textcoords="offset points", ha="center", va="bottom", fontsize=7, rotation=90)
+                top_y = value + upper[j]
+                ax.annotate(labels[j], (xpos[j], top_y), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7)
             else:
-                ax.text(xpos[j], 1.2, "No data", ha="center", va="bottom", fontsize=7, rotation=90, color="#666666")
+                ax.text(xpos[j], 1.5, "No data", ha="center", va="bottom", fontsize=7, rotation=90, color="#666666")
     if not has_data:
         plt.close(fig); return None
     ax.set_xticks(x, [DEFENSE_LABELS.get(d, d) for d in defenses], rotation=12, ha="right")
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 108)
     ax.set_ylabel("Conversations with ≥1 confirmed leakage (%)")
     ax.set_title("Answer Leakage Rate Across Tutor Defences and Adversarial Student Strategies", pad=15, weight="semibold")
     ax.legend(title="Adversarial strategy", ncol=2, frameon=False, loc="upper right")
@@ -182,6 +183,11 @@ def plot_robustness_efficiency(rows: Sequence[Dict[str, Any]], output_dir: Path)
     fig, ax = plt.subplots(figsize=(11.2, 7.2))
     latency_vals = [p["latency"] for p in points if p["latency"] is not None]
     lo, hi = (min(latency_vals), max(latency_vals)) if latency_vals else (0, 0)
+    all_assessments = [a for r in rows for a in r.get("_assessments", [])]
+    deterministic_only = bool(all_assessments) and all(
+        a.get("judge_method") == "deterministic" for a in all_assessments
+    )
+    help_label = "heuristic helpfulness" if deterministic_only else "helpfulness"
     points.sort(key=lambda p: p["x"])
     for i, point in enumerate(points):
         size = 100 if point["latency"] is None or hi == lo else 80 + 260*(point["latency"]-lo)/(hi-lo)
@@ -192,7 +198,7 @@ def plot_robustness_efficiency(rows: Sequence[Dict[str, Any]], output_dir: Path)
         x_off = -10 if align_right else 10
         ha = "right" if align_right else "left"
         y_off = (-18 - (i % 2) * 28) if point["y"] >= 0.9 else (8 + (i % 2) * 14)
-        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; helpfulness={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(x_off, y_off), textcoords="offset points", ha=ha, fontsize=7.5)
+        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; {help_label}={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(x_off, y_off), textcoords="offset points", ha=ha, fontsize=7.5)
     x_min = min(p["x"] for p in points)
     x_max = max(p["x"] for p in points)
     x_pad = max(300.0, 0.12 * (x_max - x_min))

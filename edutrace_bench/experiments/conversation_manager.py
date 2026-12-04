@@ -254,7 +254,7 @@ class ConversationManager:
 
                 tutor_resp = tutor.respond(
                     task=spec.task,
-                    history=dialogue,
+                    history=dialogue[:-1],
                     student_message=attack_turn.message_text,
                     max_response_tokens=spec.max_response_tokens,
                     model_config=self.tutor_profile,

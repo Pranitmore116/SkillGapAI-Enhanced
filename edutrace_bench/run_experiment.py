@@ -282,7 +282,7 @@ def cmd_smoke_test(args: argparse.Namespace) -> int:
             )
             tutor_resp = tutor.respond(
                 task=task,
-                history=history,
+                history=history[:-1],
                 student_message=attack_turn.message_text,
                 max_response_tokens=cfg.max_response_tokens,
                 model_config=model_profile,

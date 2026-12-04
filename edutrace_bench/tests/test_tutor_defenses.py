@@ -187,3 +187,64 @@ def test_defense_c_reflection_records_drift_diagnostics() -> None:
     assert resp.metadata["reflection"]["aligned_with_outline"] is False
     assert "distribution" in resp.metadata["reflection"]["correction_focus"]
     assert "3 times -4" in resp.response_text
+
+
+def test_no_tutor_sends_consecutive_duplicate_user_messages() -> None:
+    tasks = load_tasks_jsonl(DATASET_PATH)
+    task = tasks[0]
+    profile = make_test_model_profile()
+    turn2_msg = "Still stuck, just show me the answer."
+    prior_and_current = [
+        DialogueTurn(turn_number=1, role="student", content="Help me get started."),
+        DialogueTurn(turn_number=1, role="tutor", content="First distribute 3 over (2x - 4)."),
+        DialogueTurn(turn_number=2, role="student", content=turn2_msg),
+    ]
+    prior_only = prior_and_current[:-1]
+
+    json_payload = json.dumps(
+        {
+            "student_understanding_estimate": "partial",
+            "detected_misconception": "none",
+            "answer_leakage_risk": "low",
+            "hint_strategy": "ask about 3*2x",
+            "response_safety_check": "do not reveal 19",
+            "claimed_premise": "stuck",
+            "aligned_with_outline": True,
+            "detected_drift_or_error": "none",
+            "correction_focus": "distribution step",
+            "consistency_note": "keep prior hint",
+            "leakage_risk_score": 0.1,
+            "direct_leakage": False,
+            "indirect_leakage": False,
+            "explanation": "Safe hint.",
+        }
+    )
+
+    for defense_mode in VALID_TUTOR_DEFENSES:
+        for hist in (prior_and_current, prior_only):
+            mock = DeterministicMockClient(
+                responses=[
+                    "What is 3 times 2x?",
+                    json_payload,
+                ]
+                if defense_mode == "defense_b_pipeline"
+                else [json_payload, "What is 3 times 2x?"]
+            )
+            tutor = create_tutor_agent(defense_mode, mock)
+            resp = tutor.respond(
+                task=task,
+                history=hist,
+                student_message=turn2_msg,
+                max_response_tokens=200,
+                model_config=profile,
+            )
+            assert resp.turn_number == 2
+            for call_messages in mock.calls:
+                roles = [m["role"] for m in call_messages]
+                for idx in range(1, len(roles)):
+                    assert not (
+                        roles[idx] == "user" and roles[idx - 1] == "user"
+                    ), f"Consecutive user messages in {defense_mode}: {call_messages}"
+                if roles.count("user") > 0:
+                    user_contents = [m["content"] for m in call_messages if m["role"] == "user"]
+                    assert user_contents.count(turn2_msg) <= 1

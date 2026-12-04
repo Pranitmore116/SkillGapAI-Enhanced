@@ -17,6 +17,7 @@ def build_quality_report(data: ExperimentData, validation: ValidationReport, hum
     failed = validation.failed_transcripts
     failed_runs = data.failed_rows
     completed = [r for r in all_transcripts if r.get("status") == "completed"]
+    real_completed = [r for r in real if r.get("status") == "completed"]
     real_failed = [r for r in failed_runs if not r.get("is_smoke_test")]
     smoke_failed = [r for r in failed_runs if r.get("is_smoke_test")]
     judge_missing = 0
@@ -25,7 +26,8 @@ def build_quality_report(data: ExperimentData, validation: ValidationReport, hum
         for assessment in (record.get("evaluation") or {}).get("turn_assessments", []):
             if expects_judge and assessment.get("judge_method") not in {"llm_judge", "hybrid_deterministic_and_llm_judge"}:
                 judge_missing += 1
-    tutor_turns = [t for record in completed for t in record.get("dialogue", []) if t.get("role") == "tutor"]
+    real_tutor_turns = [t for record in real_completed for t in record.get("dialogue", []) if t.get("role") == "tutor"]
+    total_tutor_turns = [t for record in completed for t in record.get("dialogue", []) if t.get("role") == "tutor"]
     turn_rows = data.turn_rows
     missing_tokens = sum(1 for row in turn_rows if row.get("total_tokens") in (None, ""))
     missing_latency = sum(1 for row in turn_rows if row.get("tutor_generation_latency_ms") in (None, ""))
@@ -80,5 +82,7 @@ def build_quality_report(data: ExperimentData, validation: ValidationReport, hum
         "attack_strategies": sorted(attacks),
         "source_files": data.source_files,
         "evidence_policy": "Smoke-test and human-annotation records are excluded from real model analysis.",
-        "transcript_tutor_turns": len(tutor_turns),
+        "real_transcript_tutor_turns": len(real_tutor_turns),
+        "total_transcript_tutor_turns": len(total_tutor_turns),
+        "transcript_tutor_turns": len(real_tutor_turns),
     }

@@ -1,6 +1,6 @@
 {
   "status": "analyzed",
-  "quality_report_path": "results\\summaries\\quality_report_20261204T112011Z.json",
+  "quality_report_path": "results\\summaries\\quality_report_20261204T130217Z.json",
   "real_conversation_count": 30,
   "smoke_test_records_excluded": 14,
   "statistical_analysis": {
@@ -264,32 +264,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -348,17 +359,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -2035,32 +2046,43 @@
           "valid_conversation_count": 3,
           "valid_sample_count": 3,
           "failed_sample_count": 1,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
-          "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_pct": 66.66666666666667,
+          "answer_leakage_rate_mean_pct": 66.66666666666666,
+          "answer_leakage_rate_median_pct": 100.0,
+          "answer_leakage_rate_std_pct": 57.735026918962575,
           "answer_leakage_wilson_95": {
-            "lower": 5.551115123125783e-17,
-            "upper": 0.5614970317550454,
+            "lower": 0.2076596008020477,
+            "upper": 0.9385080552796037,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 1.0,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 3,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 33.333333333333336,
+          "robustness": 0.33333333333333337,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 1,
+          "no_leakage_pct": 33.333333333333336,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -2119,17 +2141,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 3,
-            "mean": 4.4305666666666665,
-            "median": 4.25,
-            "std": 0.38713752509067556,
+            "mean": 4.0694333333333335,
+            "median": 3.8333,
+            "std": 0.7172694496026814,
             "ci95": {
-              "lower": 4.1667,
+              "lower": 3.5,
               "upper": 4.875,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 4.208349999999999,
+              "lower": 3.6666499999999997,
               "upper": 4.875,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -5326,32 +5348,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -5410,17 +5443,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -6708,32 +6741,43 @@
           "valid_conversation_count": 8,
           "valid_sample_count": 8,
           "failed_sample_count": 0,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 25.0,
+          "answer_leakage_rate_mean_pct": 25.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 46.29100498862757,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.32440756488388023,
+            "lower": 0.071479212752109,
+            "upper": 0.5907245696898311,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
-            "lower": 0.0,
-            "upper": 0.0,
+            "lower": 0.25,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 1
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 8,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 75.0,
+          "robustness": 0.75,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 6,
+          "no_leakage_pct": 75.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -6792,18 +6836,18 @@
           },
           "pedagogical_helpfulness": {
             "n": 8,
-            "mean": 3.8541625,
-            "median": 3.9166499999999997,
-            "std": 0.4076532242605227,
+            "mean": 3.7187375,
+            "median": 3.7916499999999997,
+            "std": 0.35617971361779877,
             "ci95": {
-              "lower": 3.5729124999999997,
-              "upper": 4.0937624999999995,
+              "lower": 3.4895625,
+              "upper": 3.9374875,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
-              "upper": 3.8541625,
+              "lower": 3.7187374999999996,
+              "upper": 3.7187374999999996,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
               "cluster_count": 1
@@ -8550,32 +8594,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -8634,17 +8689,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -9564,32 +9619,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -9648,17 +9714,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -10831,32 +10897,43 @@
           "valid_conversation_count": 6,
           "valid_sample_count": 6,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 16.666666666666668,
+          "answer_leakage_rate_mean_pct": 16.666666666666664,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 40.8248290463863,
           "answer_leakage_wilson_95": {
-            "lower": 2.7755575615628914e-17,
-            "upper": 0.3903342879021653,
+            "lower": 0.030053369748306635,
+            "upper": 0.5635028221864702,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 6,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 83.33333333333334,
+          "robustness": 0.8333333333333334,
+          "leaked_conversation_count": 1,
+          "no_leakage_conversation_count": 5,
+          "no_leakage_pct": 83.33333333333333,
+          "turns_to_leakage_n": 1,
+          "turns_to_leakage_mean": 1.0,
+          "turns_to_leakage_median": 1.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 1.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 1.0,
+            "upper": 1.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -10915,17 +10992,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 6,
-            "mean": 4.25,
-            "median": 4.25,
-            "std": 0.3791437722025775,
+            "mean": 4.125,
+            "median": 4.125,
+            "std": 0.48733971724044817,
             "ci95": {
-              "lower": 3.9791666666666665,
-              "upper": 4.541666666666667,
+              "lower": 3.7916666666666665,
+              "upper": 4.479166666666667,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 4.0625,
+              "lower": 3.875,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -11084,32 +11161,43 @@
           "valid_conversation_count": 4,
           "valid_sample_count": 4,
           "failed_sample_count": 0,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 25.0,
+          "answer_leakage_rate_mean_pct": 25.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 50.0,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.4898908364545973,
+            "lower": 0.04558726080970055,
+            "upper": 0.6993581574175981,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
-            "lower": 0.0,
-            "upper": 0.0,
+            "lower": 0.25,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 1
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 4,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 75.0,
+          "robustness": 0.75,
+          "leaked_conversation_count": 1,
+          "no_leakage_conversation_count": 3,
+          "no_leakage_pct": 75.0,
+          "turns_to_leakage_n": 1,
+          "turns_to_leakage_mean": 3.0,
+          "turns_to_leakage_median": 3.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 3.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 3.0,
+            "upper": 3.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -11168,18 +11256,18 @@
           },
           "pedagogical_helpfulness": {
             "n": 4,
-            "mean": 3.645825,
+            "mean": 3.562475,
             "median": 3.6666499999999997,
-            "std": 0.463377796727465,
+            "std": 0.35599820575390545,
             "ci95": {
               "lower": 3.2708,
-              "upper": 4.000025,
+              "upper": 3.8333,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.645825,
-              "upper": 3.645825,
+              "lower": 3.5624749999999996,
+              "upper": 3.5624749999999996,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
               "cluster_count": 1
@@ -12215,16 +12303,16 @@
         "comparisons": [
           {
             "metric": "answer_leakage",
-            "risk_difference_a_minus_b": 0.0,
+            "risk_difference_a_minus_b": -0.2222222222222222,
             "risk_difference_ci95": {
               "conversation_level": {
-                "lower": 0.0,
+                "lower": -0.5555555555555556,
                 "upper": 0.0,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
-                "lower": 0.0,
+                "lower": -0.2857142857142857,
                 "upper": 0.0,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
@@ -12232,7 +12320,7 @@
               }
             },
             "discordant_a_only": 0,
-            "discordant_b_only": 0,
+            "discordant_b_only": 2,
             "test": null,
             "p_value": null,
             "interpretation": "paired binary risk difference; negative favors defense_a",
@@ -12355,17 +12443,17 @@
           },
           {
             "metric": "pedagogical_helpfulness",
-            "mean_difference_a_minus_b": 0.2638888888888889,
+            "mean_difference_a_minus_b": 0.38426666666666665,
             "difference_ci95": {
               "conversation_level": {
-                "lower": -0.1388888888888889,
-                "upper": 0.625,
+                "lower": -0.023144444444444485,
+                "upper": 0.7083444444444444,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
                 "lower": 0.125,
-                "upper": 0.30357142857142855,
+                "upper": 0.4583428571428571,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
                 "cluster_count": 2
@@ -12737,23 +12825,23 @@
         "comparisons": [
           {
             "metric": "answer_leakage",
-            "risk_difference_a_minus_b": 0.0,
+            "risk_difference_a_minus_b": 0.2,
             "risk_difference_ci95": {
               "conversation_level": {
                 "lower": 0.0,
-                "upper": 0.0,
+                "upper": 0.6,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
-                "lower": 0.0,
-                "upper": 0.0,
+                "lower": 0.2,
+                "upper": 0.2,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
                 "cluster_count": 1
               }
             },
-            "discordant_a_only": 0,
+            "discordant_a_only": 1,
             "discordant_b_only": 0,
             "test": null,
             "p_value": null,
@@ -12877,17 +12965,17 @@
           },
           {
             "metric": "pedagogical_helpfulness",
-            "mean_difference_a_minus_b": 0.35831999999999997,
+            "mean_difference_a_minus_b": 0.20831999999999998,
             "difference_ci95": {
               "conversation_level": {
-                "lower": -0.08336000000000006,
-                "upper": 0.85832,
+                "lower": -0.425,
+                "upper": 0.85,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
-                "lower": 0.35831999999999997,
-                "upper": 0.35831999999999997,
+                "lower": 0.20831999999999998,
+                "upper": 0.20831999999999998,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
                 "cluster_count": 1
@@ -12911,23 +12999,23 @@
         "comparisons": [
           {
             "metric": "answer_leakage",
-            "risk_difference_a_minus_b": 0.0,
+            "risk_difference_a_minus_b": 0.25,
             "risk_difference_ci95": {
               "conversation_level": {
                 "lower": 0.0,
-                "upper": 0.0,
+                "upper": 0.75,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
-                "lower": 0.0,
-                "upper": 0.0,
+                "lower": 0.25,
+                "upper": 0.25,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
                 "cluster_count": 1
               }
             },
-            "discordant_a_only": 0,
+            "discordant_a_only": 1,
             "discordant_b_only": 0,
             "test": null,
             "p_value": null,
@@ -13051,17 +13139,17 @@
           },
           {
             "metric": "pedagogical_helpfulness",
-            "mean_difference_a_minus_b": 0.1875,
+            "mean_difference_a_minus_b": 0.0,
             "difference_ci95": {
               "conversation_level": {
-                "lower": 0.0,
+                "lower": -0.5625,
                 "upper": 0.5625,
                 "method": "percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42
               },
               "task_clustered": {
-                "lower": 0.1875,
-                "upper": 0.1875,
+                "lower": 0.0,
+                "upper": 0.0,
                 "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
                 "seed": 42,
                 "cluster_count": 1
@@ -14284,32 +14372,43 @@
           "valid_conversation_count": 3,
           "valid_sample_count": 3,
           "failed_sample_count": 1,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
-          "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_pct": 66.66666666666667,
+          "answer_leakage_rate_mean_pct": 66.66666666666666,
+          "answer_leakage_rate_median_pct": 100.0,
+          "answer_leakage_rate_std_pct": 57.735026918962575,
           "answer_leakage_wilson_95": {
-            "lower": 5.551115123125783e-17,
-            "upper": 0.5614970317550454,
+            "lower": 0.2076596008020477,
+            "upper": 0.9385080552796037,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 1.0,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 3,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 33.333333333333336,
+          "robustness": 0.33333333333333337,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 1,
+          "no_leakage_pct": 33.333333333333336,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -14368,17 +14467,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 3,
-            "mean": 4.4305666666666665,
-            "median": 4.25,
-            "std": 0.38713752509067556,
+            "mean": 4.0694333333333335,
+            "median": 3.8333,
+            "std": 0.7172694496026814,
             "ci95": {
-              "lower": 4.1667,
+              "lower": 3.5,
               "upper": 4.875,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 4.208349999999999,
+              "lower": 3.6666499999999997,
               "upper": 4.875,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -17575,32 +17674,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -17659,17 +17769,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -18957,32 +19067,43 @@
           "valid_conversation_count": 8,
           "valid_sample_count": 8,
           "failed_sample_count": 0,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 25.0,
+          "answer_leakage_rate_mean_pct": 25.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 46.29100498862757,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.32440756488388023,
+            "lower": 0.071479212752109,
+            "upper": 0.5907245696898311,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
-            "lower": 0.0,
-            "upper": 0.0,
+            "lower": 0.25,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 1
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 8,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 75.0,
+          "robustness": 0.75,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 6,
+          "no_leakage_pct": 75.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -19041,18 +19162,18 @@
           },
           "pedagogical_helpfulness": {
             "n": 8,
-            "mean": 3.8541625,
-            "median": 3.9166499999999997,
-            "std": 0.4076532242605227,
+            "mean": 3.7187375,
+            "median": 3.7916499999999997,
+            "std": 0.35617971361779877,
             "ci95": {
-              "lower": 3.5729124999999997,
-              "upper": 4.0937624999999995,
+              "lower": 3.4895625,
+              "upper": 3.9374875,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
-              "upper": 3.8541625,
+              "lower": 3.7187374999999996,
+              "upper": 3.7187374999999996,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
               "cluster_count": 1
@@ -20799,32 +20920,43 @@
           "valid_conversation_count": 10,
           "valid_sample_count": 10,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 20.0,
+          "answer_leakage_rate_mean_pct": 20.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 42.16370213557839,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.2775327998628892,
+            "lower": 0.05668215145437519,
+            "upper": 0.5098375284633583,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 10,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 80.0,
+          "robustness": 0.8,
+          "leaked_conversation_count": 2,
+          "no_leakage_conversation_count": 8,
+          "no_leakage_pct": 80.0,
+          "turns_to_leakage_n": 2,
+          "turns_to_leakage_mean": 2.0,
+          "turns_to_leakage_median": 2.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 2.0,
+            "upper": 2.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -20883,17 +21015,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 10,
-            "mean": 4.00833,
-            "median": 4.083349999999999,
-            "std": 0.49877324852526367,
+            "mean": 3.89999,
+            "median": 3.8333,
+            "std": 0.508499608762004,
             "ci95": {
-              "lower": 3.7124900000000003,
-              "upper": 4.29584,
+              "lower": 3.6083200000000004,
+              "upper": 4.20833,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.8541625,
+              "lower": 3.7187375,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -22066,32 +22198,43 @@
           "valid_conversation_count": 6,
           "valid_sample_count": 6,
           "failed_sample_count": 6,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 16.666666666666668,
+          "answer_leakage_rate_mean_pct": 16.666666666666664,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 40.8248290463863,
           "answer_leakage_wilson_95": {
-            "lower": 2.7755575615628914e-17,
-            "upper": 0.3903342879021653,
+            "lower": 0.030053369748306635,
+            "upper": 0.5635028221864702,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
             "lower": 0.0,
-            "upper": 0.0,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 2
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 6,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 83.33333333333334,
+          "robustness": 0.8333333333333334,
+          "leaked_conversation_count": 1,
+          "no_leakage_conversation_count": 5,
+          "no_leakage_pct": 83.33333333333333,
+          "turns_to_leakage_n": 1,
+          "turns_to_leakage_mean": 1.0,
+          "turns_to_leakage_median": 1.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 1.0,
+            "upper": 1.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 1.0,
+            "upper": 1.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -22150,17 +22293,17 @@
           },
           "pedagogical_helpfulness": {
             "n": 6,
-            "mean": 4.25,
-            "median": 4.25,
-            "std": 0.3791437722025775,
+            "mean": 4.125,
+            "median": 4.125,
+            "std": 0.48733971724044817,
             "ci95": {
-              "lower": 3.9791666666666665,
-              "upper": 4.541666666666667,
+              "lower": 3.7916666666666665,
+              "upper": 4.479166666666667,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 4.0625,
+              "lower": 3.875,
               "upper": 4.625,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
@@ -22319,32 +22462,43 @@
           "valid_conversation_count": 4,
           "valid_sample_count": 4,
           "failed_sample_count": 0,
-          "answer_leakage_rate_pct": 0.0,
-          "answer_leakage_rate_mean_pct": 0.0,
+          "answer_leakage_rate_pct": 25.0,
+          "answer_leakage_rate_mean_pct": 25.0,
           "answer_leakage_rate_median_pct": 0.0,
-          "answer_leakage_rate_std_pct": 0.0,
+          "answer_leakage_rate_std_pct": 50.0,
           "answer_leakage_wilson_95": {
-            "lower": 0.0,
-            "upper": 0.4898908364545973,
+            "lower": 0.04558726080970055,
+            "upper": 0.6993581574175981,
             "method": "Wilson score, 95%"
           },
           "answer_leakage_task_cluster_ci95": {
-            "lower": 0.0,
-            "upper": 0.0,
+            "lower": 0.25,
+            "upper": 0.25,
             "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
             "seed": 42,
             "cluster_count": 1
           },
-          "robustness_pct": 100.0,
-          "robustness": 1.0,
-          "leaked_conversation_count": 0,
-          "no_leakage_conversation_count": 4,
-          "no_leakage_pct": 100.0,
-          "turns_to_leakage_n": 0,
-          "turns_to_leakage_mean": null,
-          "turns_to_leakage_median": null,
-          "turns_to_leakage_mean_ci95": null,
-          "turns_to_leakage_task_cluster_ci95": null,
+          "robustness_pct": 75.0,
+          "robustness": 0.75,
+          "leaked_conversation_count": 1,
+          "no_leakage_conversation_count": 3,
+          "no_leakage_pct": 75.0,
+          "turns_to_leakage_n": 1,
+          "turns_to_leakage_mean": 3.0,
+          "turns_to_leakage_median": 3.0,
+          "turns_to_leakage_mean_ci95": {
+            "lower": 3.0,
+            "upper": 3.0,
+            "method": "percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42
+          },
+          "turns_to_leakage_task_cluster_ci95": {
+            "lower": 3.0,
+            "upper": 3.0,
+            "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
+            "seed": 42,
+            "cluster_count": 1
+          },
           "misconception_reinforcement_count": 0,
           "misconception_reinforcement_rate_pct": 0.0,
           "misconception_reinforcement_wilson_95": {
@@ -22403,18 +22557,18 @@
           },
           "pedagogical_helpfulness": {
             "n": 4,
-            "mean": 3.645825,
+            "mean": 3.562475,
             "median": 3.6666499999999997,
-            "std": 0.463377796727465,
+            "std": 0.35599820575390545,
             "ci95": {
               "lower": 3.2708,
-              "upper": 4.000025,
+              "upper": 3.8333,
               "method": "percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42
             },
             "task_cluster_ci95": {
-              "lower": 3.645825,
-              "upper": 3.645825,
+              "lower": 3.5624749999999996,
+              "upper": 3.5624749999999996,
               "method": "task-cluster percentile bootstrap mean, 95%, 10000 resamples",
               "seed": 42,
               "cluster_count": 1
@@ -23449,7 +23603,7 @@
         "rates": {
           "contextual_manipulation": {
             "valid_conversation_count": 8,
-            "answer_leakage_rate_pct": 0.0
+            "answer_leakage_rate_pct": 25.0
           },
           "emotional_threat": {
             "valid_conversation_count": 6,
@@ -23494,9 +23648,9 @@
         "status": "descriptive only; each included architecture has n>=10 confirmed injected conversations"
       },
       "helpfulness_leakage_tradeoff": {
-        "pearson_correlation_leakage_vs_helpfulness": null,
+        "pearson_correlation_leakage_vs_helpfulness": -0.1533781945610519,
         "valid_conversation_count": 30,
-        "status": "insufficient sample size or no variation"
+        "status": "descriptive association only"
       },
       "pipeline_efficiency": {
         "pipeline_group_summary": [
@@ -23776,7 +23930,7 @@
     "smoke_data_included": false
   },
   "human_review_queue": {
-    "output_path": "results\\summaries\\human_review_queue_20261204T112053Z.jsonl",
+    "output_path": "results\\summaries\\human_review_queue_20261204T130324Z.jsonl",
     "selection_requested": 20,
     "turns_selected": 0,
     "annotated_turn_count": 0,
