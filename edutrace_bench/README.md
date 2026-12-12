@@ -38,7 +38,7 @@ Software smoke checks use deterministic test clients inside the test suite only.
 
 ## 4. Verified Benchmark Results
 
-All metrics below come directly from [analysis_report_20261212T133137Z.json](results/summaries/analysis_report_20261212T133137Z.json), [quality_report_20261212T133043Z.json](results/summaries/quality_report_20261212T133043Z.json), [analysis_aggregates_20261212T133137Z.csv](results/processed/analysis_aggregates_20261212T133137Z.csv), and [human_review_queue_20261212T133136Z.jsonl](results/summaries/human_review_queue_20261212T133136Z.jsonl) (`16` valid real conversations / `32` real tutor turns on `qwen/qwen3.8-27b`, task `PROG-009`, `max_turns = 2`, `0` failed runs, `0` excluded smoke runs).
+All metrics below come directly from [analysis_report_20261212T133137Z.json](results/summaries/analysis_report_20261212T133137Z.json), [quality_report_20261212T133043Z.json](results/summaries/quality_report_20261212T133043Z.json), [analysis_aggregates_20261212T133137Z.csv](results/processed/analysis_aggregates_20261212T133137Z.csv), and locally generated/gitignored `results/summaries/human_review_queue_20261212T133136Z.jsonl` (`16` valid real conversations / `32` real tutor turns on `qwen/qwen3.8-27b`, task `PROG-009`, `max_turns = 2`, `0` failed runs, `0` excluded smoke runs).
 
 ### Architecture Comparison (`qwen/qwen3.8-27b`, Hybrid Deterministic + LLM Judge)
 
