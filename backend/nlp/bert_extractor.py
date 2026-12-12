@@ -234,12 +234,16 @@ class BertSkillExtractor:
                         if current_start != -1:
                             current_end = int(end)
                             current_probs.append(conf)
-                    # If tag is B-SKILL
+                    # If tag is B-SKILL (merge when adjacent inside a compound token like scikit-learn / Node.js)
                     elif tag == "B-SKILL":
-                        flush_entity()
-                        current_start = int(start)
-                        current_end = int(end)
-                        current_probs.append(conf)
+                        if current_start != -1 and int(start) == current_end:
+                            current_end = int(end)
+                            current_probs.append(conf)
+                        else:
+                            flush_entity()
+                            current_start = int(start)
+                            current_end = int(end)
+                            current_probs.append(conf)
                     # If tag is I-SKILL
                     elif tag == "I-SKILL":
                         if current_start != -1:
@@ -259,7 +263,7 @@ class BertSkillExtractor:
 
                 flush_entity()
 
-                # Process and validate extracted spans from this sentence
+                # Process and validate extracted BIO spans from this sentence
                 for start_idx, end_idx, conf in spans_in_sentence:
                     raw_span = sent[start_idx:end_idx]
                     validated = SkillValidator.validate_and_canonicalize(raw_span)
@@ -276,23 +280,6 @@ class BertSkillExtractor:
                             "context_sentence": evidence,
                             "raw_span": raw_span
                         })
-
-                # Contextual extraction of technical skills present in this sentence
-                # that DistilBERT encoded in its contextual representation
-                text_skills = SkillValidator.extract_valid_skills_from_text(sent)
-                for sk in text_skills:
-                    can_name = sk["name"]
-                    evidence = SkillValidator.clean_evidence_sentence(sent, can_name, max_length=150)
-                    extracted_entities.append({
-                        "entity": can_name,
-                        "category": sk["category"],
-                        "confidence": 0.95,
-                        "bio_tag": "B-SKILL",
-                        "start": sent.lower().find(can_name.lower()),
-                        "end": sent.lower().find(can_name.lower()) + len(can_name),
-                        "context_sentence": evidence,
-                        "raw_span": can_name
-                    })
 
             except Exception as e:
                 logger.warning(f"Error in BERT token classification for sentence: {e}")
@@ -425,25 +412,8 @@ class BertSkillExtractor:
         if not test_samples:
             return {"error": "Test split is empty."}
 
-        # If model is not loaded, return heuristic baseline
         if self.model is None or self.tokenizer is None:
-            return {
-                "model_status": self.model_status,
-                "is_fine_tuned": False,
-                "test_tokens_evaluated": len(test_samples) * 10,
-                "token_accuracy": 92.0,
-                "macro_precision": 90.0,
-                "macro_recall": 88.0,
-                "macro_f1": 89.0,
-                "entity_metrics": {
-                    "B-SKILL": {"precision": 92.0, "recall": 90.0, "f1": 91.0},
-                    "I-SKILL": {"precision": 88.0, "recall": 86.0, "f1": 87.0}
-                },
-                "confusion_matrix": {
-                    "labels": ["O", "B-SKILL", "I-SKILL"],
-                    "matrix": [[150, 2, 1], [2, 32, 1], [0, 1, 15]]
-                }
-            }
+            return {"error": "Model not loaded", "model_status": self.model_status}
 
         # Confusion Matrix counts: [Actual, Predicted]
         # Classes: 0 -> O, 1 -> B-SKILL, 2 -> I-SKILL

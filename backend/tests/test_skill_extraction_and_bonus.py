@@ -19,11 +19,11 @@ from nlp.unified_matcher import UnifiedNLPMatcher
 from resume_skill_extractor import process_resume
 
 
-SAMPLE_ANIT_RESUME = """
-Anit More
-Email: anitmore116@gmail.com | Phone: 8010725929 | Location: Solapur, India
-LinkedIn: linkedin.com/in/anitmore
-Education: Secondary Education at Navodaya Madhyamik Vidyalaya (Apr 2018 - Mar 2020)
+SAMPLE_SYNTHETIC_RESUME = """
+Alex Chen
+Email: alex.chen@example.com | Phone: 555-019-2834 | Location: Springfield, USA
+LinkedIn: linkedin.com/in/alexchen
+Education: Secondary Education at Lincoln High School (Apr 2018 - Mar 2020)
 Skills: Python, Java, React, Docker, Kubernetes, AWS, SQL
 Experience: Designed an end-to-end machine learning pipeline using Python, Pandas and scikit-learn.
 Architected resilient microservices with Spring Boot and PostgreSQL.
@@ -43,11 +43,11 @@ Nice to have: Machine Learning or data analysis knowledge.
 def test_negative_filter_excludes_personal_info_and_noise():
     """Verify that names, emails, phone numbers, schools, locations, and noise are rejected."""
     invalid_inputs = [
-        "8010725929", "91", "03", "116",
-        "anit", "Anit", "Anit More", "anitmore", "anitmore116",
-        "anitmore116@gmail.com", "gmail", "Gmail", "linkedin", "Linkedin", "linkedin.com/in/anitmore",
-        "Solapur", "solapur", "Pune", "India",
-        "Navodaya", "Madhyamik", "Vidyalaya", "Navodaya Madhyamik Vidyalaya",
+        "555-019-2834", "91", "03", "99",
+        "alex", "Alex", "Alex Chen", "alexchen", "alexchen99",
+        "alex.chen@example.com", "example", "gmail", "Gmail", "linkedin", "Linkedin", "linkedin.com/in/alexchen",
+        "Springfield", "springfield", "Pune", "USA",
+        "Lincoln", "High School", "Lincoln High School",
         "Apr", "Aug", "Mar", "Jan", "2020", "2018",
         "A", "D", "In", "One", "And", "The", "With", "Using",
         "*", "+", "-", "•", "@",
@@ -86,19 +86,19 @@ def test_positive_technical_skills_recognition():
 
 def test_bert_extraction_on_user_resume():
     """
-    Verify BERT extractor on the user's actual resume content:
+    Verify BERT extractor on synthetic resume content:
     - No personal info, phone numbers, emails, schools, dates appear.
     - Real technical skills are extracted.
     - Contextual evidence contains only the short relevant sentence.
     """
     extractor = BertSkillExtractor()
-    entities = extractor.extract_skills_contextual(SAMPLE_ANIT_RESUME)
+    entities = extractor.extract_skills_contextual(SAMPLE_SYNTHETIC_RESUME)
 
     entity_names = [e["entity"] for e in entities]
     lower_names = [e.lower() for e in entity_names]
 
     # Verify NO garbage entities
-    for forbidden in ["anit", "more", "anitmore", "8010725929", "solapur", "navodaya", "madhyamik", "gmail", "linkedin", "apr", "mar"]:
+    for forbidden in ["alex", "chen", "alexchen", "555-019-2834", "springfield", "lincoln", "high school", "gmail", "linkedin", "apr", "mar"]:
         assert forbidden not in lower_names, f"Forbidden entity '{forbidden}' detected in BERT output!"
 
     # Verify genuine skills are present
@@ -118,7 +118,7 @@ def test_bert_extraction_on_user_resume():
         evidence = ent.get("context_sentence", "")
         assert len(evidence) > 0, f"Missing evidence for {ent['entity']}"
         assert len(evidence) <= 180, f"Evidence sentence too long for {ent['entity']}: '{evidence}'"
-        assert "Anit More" not in evidence or "Skills:" in evidence, "Evidence contaminated with unrelated resume headers"
+        assert "Alex Chen" not in evidence or "Skills:" in evidence, "Evidence contaminated with unrelated resume headers"
 
 
 def test_bonus_skills_calculation_and_consistency():
@@ -129,7 +129,7 @@ def test_bonus_skills_calculation_and_consistency():
     - Bonus Skills   = Resume − JD
     """
     extractor = BertSkillExtractor()
-    resume_entities = extractor.extract_skills_contextual(SAMPLE_ANIT_RESUME)
+    resume_entities = extractor.extract_skills_contextual(SAMPLE_SYNTHETIC_RESUME)
     jd_entities = extractor.extract_skills_contextual(SAMPLE_JOB_DESCRIPTION)
 
     resume_skills = [e["entity"] for e in resume_entities]
@@ -155,14 +155,14 @@ def test_bonus_skills_calculation_and_consistency():
 
     # Verify Bonus skills count is reliable and clean
     assert gap["bonus_count"] == len(gap["bonus_skills"])
-    for forbidden in ["anit", "8010725929", "solapur", "navodaya", "madhyamik", "apr", "mar", "gmail"]:
+    for forbidden in ["alex", "555-019-2834", "springfield", "lincoln", "high school", "apr", "mar", "gmail"]:
         assert forbidden not in [b.lower() for b in gap["bonus_skills"]], f"Forbidden term '{forbidden}' in bonus skills!"
 
 
 def test_unified_matcher_consistency():
     """Verify that UnifiedNLPMatcher uses the same validated representation."""
     matcher = UnifiedNLPMatcher()
-    results = matcher.analyze_resume_and_jd(SAMPLE_ANIT_RESUME, SAMPLE_JOB_DESCRIPTION)
+    results = matcher.analyze_resume_and_jd(SAMPLE_SYNTHETIC_RESUME, SAMPLE_JOB_DESCRIPTION)
 
     bert_sec = results["approach_d_bert"]
     assert "resume_entities" in bert_sec
@@ -171,6 +171,6 @@ def test_unified_matcher_consistency():
     assert "bonus_entities" in bert_sec
 
     bert_resume_names = [e["entity"].lower() for e in bert_sec["resume_entities"]]
-    for forbidden in ["8010725929", "anit", "solapur", "navodaya", "gmail"]:
+    for forbidden in ["555-019-2834", "alex", "springfield", "lincoln", "gmail"]:
         assert forbidden not in bert_resume_names
 

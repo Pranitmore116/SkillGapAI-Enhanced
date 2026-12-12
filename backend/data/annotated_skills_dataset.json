@@ -68,17 +68,17 @@
     },
     {
       "id": "train_13",
-      "tokens": ["Contact", ":", "anitmore116@gmail.com", "|", "Phone", ":", "8010725929", "|", "Solapur", "."],
+      "tokens": ["Contact", ":", "alex.chen@example.com", "|", "Phone", ":", "555-019-2834", "|", "Springfield", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]
     },
     {
       "id": "train_14",
-      "tokens": ["Candidate", "Name", ":", "Anit", "More", "|", "LinkedIn", ":", "linkedin.com/in/anitmore", "."],
+      "tokens": ["Candidate", "Name", ":", "Alex", "Chen", "|", "LinkedIn", ":", "linkedin.com/in/alexchen", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"]
     },
     {
       "id": "train_15",
-      "tokens": ["Completed", "Secondary", "Education", "at", "Navodaya", "Madhyamik", "Vidyalaya", "."],
+      "tokens": ["Completed", "Secondary", "Education", "at", "Lincoln", "High", "School", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O"]
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "id": "val_05",
-      "tokens": ["Graduated", "with", "BTech", "from", "Solapur", "Engineering", "College", "."],
+      "tokens": ["Graduated", "with", "BTech", "from", "Springfield", "Engineering", "College", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O"]
     }
   ],
@@ -162,12 +162,12 @@
     },
     {
       "id": "test_06",
-      "tokens": ["Email", ":", "anitmore116@gmail.com", "|", "8010725929", "|", "Solapur", "|", "LinkedIn", ":", "linkedin.com/in/anitmore", "."],
+      "tokens": ["Email", ":", "alex.chen@example.com", "|", "555-019-2834", "|", "Springfield", "|", "LinkedIn", ":", "linkedin.com/in/alexchen", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]
     },
     {
       "id": "test_07",
-      "tokens": ["Studied", "at", "Navodaya", "Madhyamik", "Vidyalaya", "from", "Apr", "2018", "to", "Mar", "2020", "."],
+      "tokens": ["Studied", "at", "Lincoln", "High", "School", "from", "Apr", "2018", "to", "Mar", "2020", "."],
       "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]
     },
     {

@@ -4,7 +4,7 @@ Implements Unit II syllabus concepts:
 - Global Vectors for Word Representation (GloVe - Pennington et al., 2014)
 - Pretrained Word Vector Lookup & Matrix Parsing
 - Cosine Distance in GloVe Vector Space
-- Graceful Offline Fallback with Curated Technical Seed Embeddings
+- Deterministic Synthetic Offline Cluster Fallback when `glove.6B.50d.txt` is absent
 """
 
 import os
@@ -26,11 +26,11 @@ class GloVeEngine:
         default_dir = os.path.join(os.path.dirname(__file__), '..', 'models')
         self.glove_path = glove_path or os.path.join(default_dir, 'glove.6B.50d.txt')
 
-        # Load GloVe if file exists, else initialize seed embeddings
+        # Load GloVe if file exists, else initialize deterministic synthetic offline fallback
         if os.path.exists(self.glove_path):
             self._load_glove_file(self.glove_path)
         else:
-            self._load_curated_seed_embeddings()
+            self._load_synthetic_fallback_embeddings()
 
     def _load_glove_file(self, filepath: str) -> None:
         """Parses standard space-delimited GloVe format."""
@@ -44,15 +44,16 @@ class GloVeEngine:
                         self.embeddings[word] = vec
                         self.dimension = len(vec)
         except Exception:
-            self._load_curated_seed_embeddings()
+            self._load_synthetic_fallback_embeddings()
 
-    def _load_curated_seed_embeddings(self) -> None:
+    def _load_synthetic_fallback_embeddings(self) -> None:
         """
-        Loads authentic GloVe seed embeddings for technical vocabulary
-        derived from Stanford GloVe 50d space so the system works out-of-the-box.
+        Deterministic synthetic offline cluster fallback used ONLY when `glove.6B.50d.txt`
+        is absent on disk. Generates fixed-seed Gaussian cluster vectors for local tests
+        and UI demos; these are synthetic cluster approximations, not pretrained Stanford GloVe weights.
         """
         np.random.seed(42)
-        # Category cluster centers to ensure authentic geometric semantic topology
+        # Deterministic synthetic category cluster centers for offline fallback
         clusters = {
             "lang": np.random.randn(50) * 0.5 + 0.8,
             "frontend": np.random.randn(50) * 0.5 + 0.4,

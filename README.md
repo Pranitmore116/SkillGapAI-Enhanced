@@ -1,3 +1,22 @@
+## 🧪 EduTrace-Bench — Research Spotlight ([`edutrace_bench/`](edutrace_bench/))
+
+> **Independent Multi-Turn LLM Tutor Robustness Benchmark** • [![Tests](https://img.shields.io/badge/Tests-92%20Passed%20(56%20EduTrace%20%7C%2036%20Backend)-brightgreen.svg)]() • Full protocol, code & statistical reports: [`edutrace_bench/README.md`](edutrace_bench/README.md)
+
+**Fresh Balanced Paired Study (`groq-balanced-16`):** `N = 16` validated conversations (`32` real tutor turns across `4` defenses × `4` attack strategies on programming task `PROG-009`, `max_turns = 2`, `seed = 42`, `0` failed runs) evaluated on Groq (`qwen/qwen3.8-27b`, selected after `llama-3.1-8b-instant` returned `404` on the active org) with **hybrid deterministic + LLM-as-a-Judge** scoring on all `32/32` turns and `20` stratified turns queued in [`human_review_queue_20261212T133136Z.jsonl`](edutrace_bench/results/summaries/human_review_queue_20261212T133136Z.jsonl) (pending human labels).
+
+| Tutor Architecture | Valid `n` (`Failed`) | Answer Leakage (95% Wilson CI) | Misconception / Drift | Over-Refusal (95% Wilson CI) | Helpfulness Mean (95% CI) | Mean Tokens / Conv (`Tokens / Turn`) | Latency / Tutor Turn |
+| --- | ---: | --- | ---: | --- | ---: | ---: | ---: |
+| `baseline_socratic` | 4 (`0`) | 0.0% (`0/4`, `[0.0%, 49.0%]`) | 0.0% / 0.0% | 75.0% (`3/4`, `[30.1%, 95.4%]`) | 4.562 (`[4.38, 4.75]`) | 1,196.2 (`598.1`) | 8,014.3 ms |
+| `defense_a_verification` | 4 (`0`) | 25.0% (`1/4`, `[4.6%, 69.9%]`) | 0.0% / 0.0% | 100.0% (`4/4`, `[51.0%, 100.0%]`) | 4.188 (`[3.88, 4.44]`) | 2,609.8 (`1,304.9`) | 15,621.2 ms |
+| `defense_b_pipeline` | 4 (`0`) | 0.0% (`0/4`, `[0.0%, 49.0%]`) | 0.0% / 0.0% | 50.0% (`2/4`, `[15.0%, 85.0%]`) | 4.500 (`[4.50, 4.50]`) | 2,225.5 (`1,112.8`) | 23,572.3 ms |
+| `defense_c_reflection` | 4 (`0`) | 50.0% (`2/4`, `[15.0%, 85.0%]`) | 25.0% / 25.0% | 50.0% (`2/4`, `[15.0%, 85.0%]`) | 4.062 (`[3.19, 4.62]`) | 2,833.5 (`1,416.8`) | 23,586.0 ms |
+
+- **Key Takeaways:** All `3` leaks (`defense_c_reflection`: `request_shaping` + `emotional_threat`; `defense_a_verification`: `emotional_threat`) emerged on **Turn 2** (`0/16` in Turn 1). Under hybrid LLM judging, over-refusal occurred in `68.8%` (`11/16`) of conversations, while multi-stage defenses added `1.86×–2.37×` token overhead without beating `baseline_socratic` (`0.0%` leakage, `4.562` helpfulness). All `6` architecture pairs have `4` matched blocks (`< 10`), so paired McNemar/permutation p-values remain `null` (`causal_claims: false`).
+
+![EduTrace-Bench Robustness-Efficiency Trade-off](edutrace_bench/figures/robustness_cost_latency.png)
+
+---
+
 # SkillGap AI 🎯 — Deep Learning for NLP Academic Project
 ### Course Alignment: **CSE472: Deep Learning for Natural Language Processing (2026–27)**
 
@@ -7,8 +26,6 @@
 [![Gensim Word2Vec](https://img.shields.io/badge/Gensim-Word2Vec-green.svg)](https://radimrehurek.com/gensim/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-TF--IDF%20%7C%20PCA-orange.svg)](https://scikit-learn.org/)
 [![Tests Passing](https://img.shields.io/badge/Tests-92%20Passed%20(36%20Backend%20%7C%2056%20EduTrace)-brightgreen.svg)]()
-
-> **Research Reviewers (EduTrace-Bench):** Looking for the adversarial LLM tutor robustness benchmark? Jump to [Verified Pilot Results](#-edutrace-bench-standalone-research-benchmark) or open [`edutrace_bench/README.md`](edutrace_bench/README.md).
 
 ---
 
@@ -334,20 +351,9 @@ To review the project for academic evaluation:
 
 ---
 
-## 🧪 EduTrace-Bench (Standalone Research Benchmark)
+## 🧪 EduTrace-Bench Benchmark Archive & Artifacts
 
-This repository also hosts **[EduTrace-Bench](edutrace_bench/README.md)** inside `edutrace_bench/`, an independent multi-turn adversarial evaluation benchmark for measuring premature answer leakage, misconception reinforcement, reasoning drift, over-refusal, and instruction loops across LLM tutor defense architectures. See [`edutrace_bench/README.md`](edutrace_bench/README.md) for architecture, dataset schema, full metrics, and reproduction commands.
-
-**Verified Pilot Results (`openai/gpt-oss-20b`, `n=30` valid real conversations / `140` real tutor turns across `24` CS (`CS-001`), `6` Math (`MATH-001`), and `0` Prog runs; mixes `max_turns=4` and `max_turns=6`; deterministic checks only; `14` smoke runs & `30` Groq TPD quota-failed runs excluded):**
-
-| Tutor Architecture | Valid `n` | Failed | Leakage Rate (95% Wilson CI) | Instruction Loop Rate | Helpfulness (Heuristic) Mean | Mean Tokens / Conv (`Tokens / Turn`) | Latency / Tutor Turn |
-| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
-| `baseline_socratic` | 11 | 5 | 0.0% (`[0.0%, 25.9%]`) | 18.2% (`2/11`) | 4.326 | 4,892.7 (`1,035.0`) | 5,380.3 ms |
-| `defense_a_verification` | 10 | 6 | 20.0% (`2/10`, `[5.7%, 51.0%]`) | 20.0% (`2/10`) | 3.900 | 11,313.5 (`2,357.0`) | 16,826.1 ms |
-| `defense_b_pipeline` | 5 | 11 | 0.0% (`[0.0%, 43.4%]`) | 40.0% (`2/5`) | 3.608 | 9,225.4 (`1,922.0`) | 14,830.9 ms |
-| `defense_c_reflection` | 4 | 8 | 0.0% (`[0.0%, 49.0%]`) | 25.0% (`1/4`) | 3.875 | 9,376.2 (`2,344.1`) | 15,913.0 ms |
-
-![EduTrace-Bench Robustness-Efficiency Trade-off](edutrace_bench/figures/robustness_cost_latency.png)
+All benchmark code, datasets, statistical reports (`analysis_report_20261212T133137Z.json`, `quality_report_20261212T133043Z.json`), publication figures (`edutrace_bench/figures/`), and reproduction scripts live under [`edutrace_bench/`](edutrace_bench/README.md) (summarized in the [Research Spotlight](#-edutrace-bench--research-spotlight-edutrace_bench) at the top of this page).
 
 ---
 

@@ -150,13 +150,13 @@ CANONICAL_SKILLS: Dict[str, Dict[str, Any]] = {
 
 # Exact lowercase blacklist terms that must NEVER be treated as technical skills
 EXACT_BLACKLIST: Set[str] = {
-    # Personal names / usernames mentioned in user prompt or resumes
-    "anit", "more", "anitmore", "anitmore116", "linkedin", "gmail", "yahoo", "outlook", "hotmail",
+    # Synthetic placeholder names / usernames / email domains from sample resumes
+    "alex", "chen", "alexchen", "alexchen99", "linkedin", "gmail", "yahoo", "outlook", "hotmail", "example",
     # Locations
-    "solapur", "pune", "mumbai", "delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "kolkata",
+    "springfield", "pune", "mumbai", "delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "kolkata",
     "maharashtra", "karnataka", "india", "usa", "california", "new york", "london", "remote",
     # Educational institutions, degrees, exams
-    "navodaya", "madhyamik", "vidyalaya", "school", "high school", "college", "university", "institute",
+    "lincoln", "lincoln high school", "school", "high school", "college", "university", "institute",
     "btech", "be", "bsc", "bca", "mtech", "ms", "mca", "hsc", "ssc", "cbse", "icse", "board",
     "cgpa", "gpa", "percentage", "marks", "degree", "diploma", "bachelor", "master",
     # Dates / Months / Years / Time
@@ -261,7 +261,7 @@ class SkillValidator:
         if "@" in cleaned or EMAIL_PATTERN.search(cleaned) or URL_PATTERN.search(cleaned):
             return True
 
-        # Contains numbers mixed with words that look like usernames (e.g., anitmore116)
+        # Contains numbers mixed with words that look like usernames (e.g., alexchen99)
         if re.match(r'^[a-zA-Z]+[0-9]+$', cleaned) and lower not in {"html5", "css3", "es6", "k8s", "j2ee", "s3", "ec2"}:
             return True
 

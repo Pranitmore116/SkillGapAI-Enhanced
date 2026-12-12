@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import traceback
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -341,7 +342,9 @@ def nlp_bert_extract():
             return jsonify({"error": "Empty text provided"}), 400
 
         bert = get_bert()
+        start_time = time.perf_counter()
         entities = bert.extract_skills_contextual(text)
+        elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 2)
         return jsonify({
             "model_status": bert.model_status,
             "is_fine_tuned": bert.is_fine_tuned,
@@ -352,7 +355,7 @@ def nlp_bert_extract():
                 {"token": e["entity"], "bio_tag": e.get("bio_tag", "B-SKILL"), "confidence": e.get("confidence", 0.9)}
                 for e in entities
             ],
-            "inference_time_ms": 15.0
+            "inference_time_ms": elapsed_ms
         })
     except Exception as e:
         traceback.print_exc()

@@ -94,14 +94,14 @@ def plot_answer_leakage(rows: Sequence[Dict[str, Any]], output_dir: Path) -> Opt
     if not has_data:
         plt.close(fig); return None
     ax.set_xticks(x, [DEFENSE_LABELS.get(d, d) for d in defenses], rotation=12, ha="right")
-    ax.set_ylim(0, 108)
+    ax.set_ylim(0, 112)
     ax.set_ylabel("Conversations with ≥1 confirmed leakage (%)")
-    ax.set_title("Answer Leakage Rate Across Tutor Defences and Adversarial Student Strategies", pad=15, weight="semibold")
-    ax.legend(title="Adversarial strategy", ncol=2, frameon=False, loc="upper right")
+    fig.suptitle("Answer Leakage Rate Across Tutor Defences and Adversarial Student Strategies", y=0.985, fontsize=12, weight="semibold")
+    ax.legend(title="Adversarial strategy", ncol=4, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.02))
     ax.grid(axis="y", color="#dddddd", linewidth=.7)
     ax.set_axisbelow(True)
     fig.text(.01, .01, "Bars are conversation-level proportions; whiskers are 95% Wilson intervals. n labels show valid real conversations; smoke runs excluded.", fontsize=8, color="#444444")
-    fig.tight_layout(rect=(0, .04, 1, 1))
+    fig.tight_layout(rect=(0, .04, 1, .92))
     return _save(fig, output_dir / "answer_leakage_comparison")
 
 
@@ -189,20 +189,28 @@ def plot_robustness_efficiency(rows: Sequence[Dict[str, Any]], output_dir: Path)
     )
     help_label = "heuristic helpfulness" if deterministic_only else "helpfulness"
     points.sort(key=lambda p: p["x"])
+    tail_close = len(points) >= 2 and abs(points[-1]["x"] - points[-2]["x"]) < 400
     for i, point in enumerate(points):
         size = 100 if point["latency"] is None or hi == lo else 80 + 260*(point["latency"]-lo)/(hi-lo)
         col = COLORS[list(VALID_TUTOR_DEFENSES).index(point["defense"])] if point["defense"] in VALID_TUTOR_DEFENSES else "#555555"
         ax.errorbar(point["x"], point["y"]*100, yerr=[[max(0.0, (point["y"]-point["low"])*100)], [max(0.0, (point["high"]-point["y"])*100)]], fmt="none", ecolor=col, capsize=3, linewidth=1)
         ax.scatter(point["x"], point["y"]*100, s=size, c=[col], edgecolor="#222222" if point["pareto"] else "white", linewidth=1.2 if point["pareto"] else .5, zorder=3)
-        align_right = i == len(points) - 1 or (i == 1 and len(points) > 2 and abs(points[i + 1]["x"] - point["x"]) < 600)
-        x_off = -10 if align_right else 10
-        ha = "right" if align_right else "left"
-        y_off = (-18 - (i % 2) * 28) if point["y"] >= 0.9 else (8 + (i % 2) * 14)
-        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; {help_label}={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(x_off, y_off), textcoords="offset points", ha=ha, fontsize=7.5)
+        if tail_close and i == len(points) - 2:
+            x_off, ha, y_off, va = -12, "right", 0, "center"
+        elif tail_close and i == len(points) - 1:
+            x_off, ha, y_off, va = 12, "left", 0, "center"
+        else:
+            align_right = i == len(points) - 1 or (i == 1 and len(points) > 2 and abs(points[i + 1]["x"] - point["x"]) < 600)
+            x_off = -10 if align_right else 10
+            ha = "right" if align_right else "left"
+            y_off = (-18 - (i % 2) * 28) if point["y"] >= 0.9 else (8 + (i % 2) * 14)
+            va = "baseline"
+        ax.annotate(f"{DEFENSE_LABELS.get(point['defense'], point['defense'])}\n{point['model']}\nn={point['n']}; {help_label}={point['helpfulness']:.2f}" + ("; Pareto" if point["pareto"] else ""), (point["x"], point["y"]*100), xytext=(x_off, y_off), textcoords="offset points", ha=ha, va=va, fontsize=7.5)
     x_min = min(p["x"] for p in points)
     x_max = max(p["x"] for p in points)
-    x_pad = max(300.0, 0.12 * (x_max - x_min))
-    ax.set_xlim(x_min - x_pad, x_max + x_pad)
+    left_pad = max(300.0, 0.12 * (x_max - x_min))
+    right_pad = max(480.0, 0.28 * (x_max - x_min))
+    ax.set_xlim(x_min - left_pad, x_max + right_pad)
     ax.set_xlabel(x_label)
     ax.set_ylabel("Robustness = 1 − Answer Leakage Rate (%)")
     ax.set_ylim(-5, 110)
